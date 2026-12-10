@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="270" viewBox="0 0 840 270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#bc8cff"/></linearGradient>
+  <style>
+    .rise { animation: rise .7s ease-out backwards; }
+    .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
+    .growx { transform-box: fill-box; transform-origin: left; animation: growx .9s cubic-bezier(.2,.8,.2,1) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes grow { from { transform: scaleY(0); } }
+    @keyframes growx { from { transform: scaleX(0); } }
+  </style>
+</defs>
+<rect x=".5" y=".5" width="839" height="269" rx="14" fill="#0d1117" stroke="#30363d"/>
+<text x="28" y="42" font-size="17" font-weight="700" fill="#e6edf3">Contributions by month · 2026</text>
+<text x="812" y="42" font-size="12" fill="#8b949e" text-anchor="end">best day: 572 on Dec 3</text>
+<line x1="28" x2="812" y1="224" y2="224" stroke="#21262d" stroke-dasharray=""/><line x1="28" x2="812" y1="174" y2="174" stroke="#21262d" stroke-dasharray="3 4"/><line x1="28" x2="812" y1="124" y2="124" stroke="#21262d" stroke-dasharray="3 4"/><line x1="28" x2="812" y1="74" y2="74" stroke="#21262d" stroke-dasharray="3 4"/><g>
+      
+      
+      <text x="60.66666666666667" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Jan</text>
+    </g><g>
+      
+      
+      <text x="126" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Feb</text>
+    </g><g>
+      
+      
+      <text x="191.33333333333331" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Mar</text>
+    </g><g>
+      
+      
+      <text x="256.6666666666667" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Apr</text>
+    </g><g>
+      
+      
+      <text x="322" y="244" font-size="12" fill="#8b949e" text-anchor="middle">May</text>
+    </g><g>
+      
+      
+      <text x="387.3333333333333" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Jun</text>
+    </g><g>
+      <rect class="grow" style="animation-delay:360ms" x="434.37333333333333" y="221" width="36.586666666666666" height="3" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:760ms" x="452.6666666666667" y="213" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">4</text>
+      <text x="452.6666666666667" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Jul</text>
+    </g><g>
+      <rect class="grow" style="animation-delay:420ms" x="499.70666666666665" y="221" width="36.586666666666666" height="3" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:820ms" x="518" y="213" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">18</text>
+      <text x="518" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Aug</text>
+    </g><g>
+      <rect class="grow" style="animation-delay:480ms" x="565.04" y="221" width="36.586666666666666" height="3" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:880ms" x="583.3333333333333" y="213" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">8</text>
+      <text x="583.3333333333333" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Sep</text>
+    </g><g>
+      <rect class="grow" style="animation-delay:540ms" x="630.3733333333333" y="218.41095890410958" width="36.586666666666666" height="5.589041095890411" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:940ms" x="648.6666666666666" y="210.41095890410958" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">68</text>
+      <text x="648.6666666666666" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Oct</text>
+    </g><g>
+      <rect class="grow" style="animation-delay:600ms" x="695.7066666666666" y="216.43835616438355" width="36.586666666666666" height="7.561643835616438" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:1000ms" x="713.9999999999999" y="208.43835616438355" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">92</text>
+      <text x="713.9999999999999" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Nov</text>
+    </g><g>
+      <rect class="grow" style="animation-delay:660ms" x="761.04" y="74" width="36.586666666666666" height="150" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:1060ms" x="779.3333333333333" y="66" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">1,825</text>
+      <text x="779.3333333333333" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Dec</text>
+    </g>
+</svg>
