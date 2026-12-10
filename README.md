@@ -1,13 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=4ba1ba40">
-  <img alt="Md Junayid Islam, Software Engineer, Dhaka, Bangladesh" src="assets/header-light.svg?v=42a05f12" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=20384637">
+  <img alt="Md Junayid Islam, Software Engineer, Dhaka, Bangladesh" src="assets/header-light.svg?v=10d3253e" width="100%">
 </picture>
 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=36038b0d">
-  <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg?v=6a37799b" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=dbe76540">
+  <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg?v=edb7a15b" width="100%">
 </picture>
 
 ### Tech I work with

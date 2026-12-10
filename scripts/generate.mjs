@@ -171,18 +171,16 @@ function svg(w, h, body) {
   .mono { font-family: ${MONO}; }
   .num { font-variant-numeric: tabular-nums; }
   .fade { animation: fade .6s ease-out backwards; }
-  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx .8s cubic-bezier(.2,.8,.2,1) backwards; }
   .pulse { animation: pulse 2.4s ease-in-out infinite; }
   @keyframes fade { from { opacity: 0; } }
-  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes growx { from { transform: scaleX(0); } }
   @keyframes pulse { 50% { opacity: .35; } }
 </style>
 ${body}
 </svg>`;
 }
 
-const label = (t, x, y, text, anchor = "start") =>
-  `<text class="mono" x="${x}" y="${y}" font-size="11" letter-spacing="1.2" fill="${t.muted}" text-anchor="${anchor}">${esc(text)}</text>`;
 const rule = (t, y, x1 = 0, x2 = 840) => `<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${t.line}"/>`;
 
 function header(t) {
@@ -198,50 +196,90 @@ function header(t) {
   `);
 }
 
+const heading = (t, y, title, right = "") =>
+  `<text x="0" y="${y}" font-size="15" font-weight="600" fill="${t.text}">${esc(title)}</text>` +
+  (right ? `<text x="840" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${esc(right)}</text>` : "") +
+  rule(t, y + 16);
+
+// A thin bar split into parts: [{ v, fill }], out of `total`.
+function meter(t, x, y, w, parts, total, delay) {
+  let out = `<rect x="${x}" y="${y}" width="${w}" height="4" rx="2" fill="${t.track}"/>`;
+  let cx = x;
+  parts.forEach((p, i) => {
+    const pw = Math.max(0, (w * p.v) / Math.max(1, total) - (i < parts.length - 1 ? 2 : 0));
+    if (pw > 0) out += `<rect class="growx" style="animation-delay:${delay + i * 120}ms" x="${cx.toFixed(1)}" y="${y}" width="${pw.toFixed(1)}" height="4" rx="2" fill="${p.fill}" ${p.dim ? `opacity=".4"` : ""}/>`;
+    cx += pw + 2;
+  });
+  return out;
+}
+
+// One caption line under a meter. Two-part captions get a colour key that matches the bar.
+function caption(t, x, y, left, right) {
+  const dot = (o) => `<tspan font-size="10" fill="${t.accent}" fill-opacity="${o}" dy="-1">●</tspan><tspan dy="1"> </tspan>`;
+  if (!right) return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}">${esc(left)}</text>`;
+  return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}" xml:space="preserve">${dot(1)}${esc(left)}   ${dot(0.4)}${esc(right)}</text>`;
+}
+
 function stats(t) {
   const W = 840;
-  let body = "";
+  const strong = (s) => `<tspan fill="${t.text}" font-weight="600">${s}</tspan>`;
+  const todayCount = pastDays.at(-1)?.date === todayKey ? pastDays.at(-1).contributionCount : 0;
+  let body = heading(t, 18, "At a glance", `Updated ${shortDate(todayKey)}`);
 
-  // --- at a glance
-  body += label(t, 0, 16, "AT A GLANCE") + label(t, W, 16, `UPDATED ${shortDate(todayKey).toUpperCase()}`, "end") + rule(t, 30);
+  // Tier 1: the headline number across two columns, then both streaks on the same grid as the row below.
+  const streakCol = (x, label, n, delay, note) => `<g class="fade" style="animation-delay:${delay}ms">
+    <text x="${x}" y="72" font-size="13.5" font-weight="500" fill="${t.muted}">${label}</text>
+    <text class="num" x="${x - 2}" y="132" font-size="46" font-weight="700" letter-spacing="-1.8" fill="${t.text}">${n}<tspan font-size="17" font-weight="500" letter-spacing="0" fill="${t.muted}"> ${n === 1 ? "day" : "days"}</tspan></text>
+    ${note}
+  </g>`;
+  body += `<g class="fade">
+    <text x="0" y="72" font-size="13.5" font-weight="500" fill="${t.muted}">Contributions in ${thisYear}</text>
+    <text class="num" x="-4" y="142" font-size="76" font-weight="700" letter-spacing="-3.5" fill="${t.text}">${fmt(totalYear)}</text>
+    <text x="0" y="174" font-size="13.5" fill="${t.muted}">${strong(activeDays)} active days<tspan fill="${t.line}">   |   </tspan>${strong(fmt(totalAll))} all time, since ${sinceLabel}</text>
+  </g>
+  <line x1="420" x2="420" y1="56" y2="180" stroke="${t.line}"/>
+  <line x1="630" x2="630" y1="56" y2="180" stroke="${t.line}"/>`;
+  body += streakCol(444, "Current streak", current, 120,
+    todayCount > 0
+      ? `<circle class="pulse" cx="448" cy="169.5" r="4" fill="${t.accent}"/><text x="460" y="174" font-size="13.5" font-weight="500" fill="${t.accent}">Active today</text>`
+      : `<text x="444" y="174" font-size="13.5" fill="${t.muted}">No commits yet today</text>`);
+  body += streakCol(654, "Longest streak", longest, 180,
+    `<text x="654" y="174" font-size="13.5" fill="${t.muted}">${current >= longest && current > 0 ? "Happening now" : longestEnd ? `Ended ${shortDate(longestEnd)}` : ""}</text>`);
+  body += rule(t, 204);
+
+  // Tier 2: supporting numbers, each with a bar that shows its split.
+  const team = projects.length - owned.length;
+  const share = totalAll ? Math.round((privateAll / totalAll) * 100) : 0;
   const cells = [
-    [
-      { l: `CONTRIBUTIONS ${thisYear}`, v: fmt(totalYear), s: `${activeDays} active days` },
-      { l: "ALL TIME", v: fmt(totalAll), s: `since ${sinceLabel}` },
-      { l: "CURRENT STREAK", v: `${current}`, u: current === 1 ? "day" : "days", live: current > 0 },
-      { l: "LONGEST STREAK", v: `${longest}`, u: longest === 1 ? "day" : "days", s: current >= longest && current > 0 ? "happening now" : longestEnd ? `ended ${shortDate(longestEnd)}` : "" },
-    ],
-    [
-      { l: "REPOSITORIES", v: `${owned.length}`, s: `${ownedPublic} public · ${ownedPrivate} private` },
-      { l: "PROJECTS", v: `${projects.length}`, s: `${projects.length - owned.length} with other teams` },
-      { l: "ACTIVE · 30 DAYS", v: `${activeProjects}`, s: "projects with commits" },
-      { l: "PRIVATE WORK", v: fmt(privateAll), s: "contributions, unnamed" },
-    ],
+    { l: "Repositories", v: fmt(owned.length), parts: [{ v: ownedPublic, fill: t.accent }, { v: ownedPrivate, fill: t.accent, dim: 1 }], total: owned.length,
+      cap: [`${ownedPublic} public`, `${ownedPrivate} private`] },
+    { l: "Projects", v: fmt(projects.length), parts: [{ v: owned.length, fill: t.accent }, { v: team, fill: t.accent, dim: 1 }], total: projects.length,
+      cap: [`${owned.length} mine`, `${team} with teams`] },
+    { l: "Active, last 30 days", v: fmt(activeProjects), of: projects.length, parts: [{ v: activeProjects, fill: t.accent }], total: projects.length,
+      cap: [`projects with my commits`] },
+    { l: "Private work", v: fmt(privateAll), parts: [{ v: privateAll, fill: t.accent }], total: totalAll,
+      cap: [`${share}% of all contributions`] },
   ];
-  const rowH = 108, colW = W / 4;
-  cells.forEach((row, r) => {
-    const top = 30 + r * rowH;
-    if (r) body += rule(t, top);
-    row.forEach((c, i) => {
-      const x = i * colW + (i ? 22 : 0);
-      if (i) body += `<line x1="${i * colW}" x2="${i * colW}" y1="${top + 18}" y2="${top + rowH - 18}" stroke="${t.line}"/>`;
-      body += `<g class="fade" style="animation-delay:${(r * 4 + i) * 60}ms">
-        ${label(t, x, top + 30, c.l)}
-        <text class="num" x="${x - 1}" y="${top + 70}" font-size="34" font-weight="600" letter-spacing="-1" fill="${t.text}">${c.v}${c.u ? `<tspan font-size="15" font-weight="400" letter-spacing="0" fill="${t.muted}"> ${c.u}</tspan>` : ""}</text>
-        ${c.live ? `<circle class="pulse" cx="${x + 4}" cy="${top + 88}" r="3.5" fill="${t.accent}"/><text x="${x + 14}" y="${top + 92}" font-size="12.5" fill="${t.muted}">active today</text>` : ""}
-        ${c.s ? `<text x="${x}" y="${top + 92}" font-size="12.5" fill="${t.muted}">${esc(c.s)}</text>` : ""}
-      </g>`;
-    });
+  const top = 204, colW = W / 4, bw = 162;
+  cells.forEach((c, i) => {
+    const x = i * colW + (i ? 24 : 0);
+    if (i) body += `<line x1="${i * colW}" x2="${i * colW}" y1="${top + 24}" y2="${top + 116}" stroke="${t.line}"/>`;
+    body += `<g class="fade" style="animation-delay:${240 + i * 70}ms">
+      <text x="${x}" y="${top + 38}" font-size="13" font-weight="500" fill="${t.muted}">${esc(c.l)}</text>
+      <text class="num" x="${x - 1}" y="${top + 76}" font-size="30" font-weight="700" letter-spacing="-1.2" fill="${t.text}">${c.v}${c.of ? `<tspan font-size="16" font-weight="500" letter-spacing="0" fill="${t.muted}"> / ${c.of}</tspan>` : ""}</text>
+      ${meter(t, x, top + 90, bw, c.parts, c.total, 300 + i * 70)}
+      ${caption(t, x, top + 116, c.cap[0], c.cap[1])}
+    </g>`;
   });
-  let y = 30 + 2 * rowH;
+  let y = top + 140;
   body += rule(t, y);
 
-  // --- languages
-  y += 50;
-  body += label(t, 0, y, "LANGUAGES") + label(t, W, y, `ACROSS ${projects.length} PROJECTS`, "end") + rule(t, y + 14);
+  // Languages
+  y += 52;
+  body += heading(t, y, "Languages", `Across ${projects.length} projects`);
   const shown = langs.filter((l) => l.pct >= 0.5 || l.name === "Other").slice(0, 6);
   let x = 0;
-  const barY = y + 34, gap = 3, usable = W - gap * (langs.length - 1);
+  const barY = y + 38, gap = 3, usable = W - gap * (langs.length - 1);
   langs.forEach((l, i) => {
     const w = Math.max(2, (usable * l.pct) / 100);
     body += `<rect class="fade" style="animation-delay:${i * 60}ms" x="${x.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="8" rx="2" fill="${l.color}"/>`;
@@ -249,13 +287,12 @@ function stats(t) {
   });
   let lx = 0;
   shown.forEach((l) => {
-    const text = `${l.name} ${l.pct < 1 ? l.pct.toFixed(1) : Math.round(l.pct)}%`;
-    body += `<circle cx="${lx + 4}" cy="${barY + 35}" r="4" fill="${l.color}"/>
-      <text class="mono" x="${lx + 14}" y="${barY + 39}" font-size="12" fill="${t.text}">${esc(l.name)} <tspan fill="${t.muted}">${l.pct < 1 ? l.pct.toFixed(1) : Math.round(l.pct)}%</tspan></text>`;
-    lx += text.length * 7.3 + 34;
+    const pct = l.pct < 1 ? l.pct.toFixed(1) : Math.round(l.pct);
+    body += `<circle cx="${lx + 4}" cy="${barY + 34}" r="4" fill="${l.color}"/>
+      <text x="${lx + 14}" y="${barY + 38.5}" font-size="13" font-weight="500" fill="${t.text}">${esc(l.name)} <tspan font-weight="400" fill="${t.muted}">${pct}%</tspan></text>`;
+    lx += `${l.name} ${pct}%`.length * 7 + 36;
   });
-  const H = barY + 52;
-  return svg(W, H, body);
+  return svg(W, barY + 52, body);
 }
 
 await mkdir(OUT, { recursive: true });

@@ -3,10 +3,10 @@
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
   .num { font-variant-numeric: tabular-nums; }
   .fade { animation: fade .6s ease-out backwards; }
-  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx .8s cubic-bezier(.2,.8,.2,1) backwards; }
   .pulse { animation: pulse 2.4s ease-in-out infinite; }
   @keyframes fade { from { opacity: 0; } }
-  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes growx { from { transform: scaleX(0); } }
   @keyframes pulse { 50% { opacity: .35; } }
 </style>
 

@@ -1,59 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="382" viewBox="0 0 840 382" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="486" viewBox="0 0 840 486" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <style>
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
   .num { font-variant-numeric: tabular-nums; }
   .fade { animation: fade .6s ease-out backwards; }
-  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .growx { transform-box: fill-box; transform-origin: left; animation: growx .8s cubic-bezier(.2,.8,.2,1) backwards; }
   .pulse { animation: pulse 2.4s ease-in-out infinite; }
   @keyframes fade { from { opacity: 0; } }
-  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes growx { from { transform: scaleX(0); } }
   @keyframes pulse { 50% { opacity: .35; } }
 </style>
-<text class="mono" x="0" y="16" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">AT A GLANCE</text><text class="mono" x="840" y="16" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="end">UPDATED DEC 10</text><line x1="0" x2="840" y1="30" y2="30" stroke="#d8dee4"/><g class="fade" style="animation-delay:0ms">
-        <text class="mono" x="0" y="60" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">CONTRIBUTIONS 2026</text>
-        <text class="num" x="-1" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">2,024</text>
-        
-        <text x="0" y="122" font-size="12.5" fill="#656d76">66 active days</text>
-      </g><line x1="210" x2="210" y1="48" y2="120" stroke="#d8dee4"/><g class="fade" style="animation-delay:60ms">
-        <text class="mono" x="232" y="60" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">ALL TIME</text>
-        <text class="num" x="231" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">2,025</text>
-        
-        <text x="232" y="122" font-size="12.5" fill="#656d76">since Mar 2025</text>
-      </g><line x1="420" x2="420" y1="48" y2="120" stroke="#d8dee4"/><g class="fade" style="animation-delay:120ms">
-        <text class="mono" x="442" y="60" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">CURRENT STREAK</text>
-        <text class="num" x="441" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">9<tspan font-size="15" font-weight="400" letter-spacing="0" fill="#656d76"> days</tspan></text>
-        <circle class="pulse" cx="446" cy="118" r="3.5" fill="#1a7f37"/><text x="456" y="122" font-size="12.5" fill="#656d76">active today</text>
-        
-      </g><line x1="630" x2="630" y1="48" y2="120" stroke="#d8dee4"/><g class="fade" style="animation-delay:180ms">
-        <text class="mono" x="652" y="60" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">LONGEST STREAK</text>
-        <text class="num" x="651" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">9<tspan font-size="15" font-weight="400" letter-spacing="0" fill="#656d76"> days</tspan></text>
-        
-        <text x="652" y="122" font-size="12.5" fill="#656d76">happening now</text>
-      </g><line x1="0" x2="840" y1="138" y2="138" stroke="#d8dee4"/><g class="fade" style="animation-delay:240ms">
-        <text class="mono" x="0" y="168" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">REPOSITORIES</text>
-        <text class="num" x="-1" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">10</text>
-        
-        <text x="0" y="230" font-size="12.5" fill="#656d76">5 public · 5 private</text>
-      </g><line x1="210" x2="210" y1="156" y2="228" stroke="#d8dee4"/><g class="fade" style="animation-delay:300ms">
-        <text class="mono" x="232" y="168" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">PROJECTS</text>
-        <text class="num" x="231" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">24</text>
-        
-        <text x="232" y="230" font-size="12.5" fill="#656d76">14 with other teams</text>
-      </g><line x1="420" x2="420" y1="156" y2="228" stroke="#d8dee4"/><g class="fade" style="animation-delay:360ms">
-        <text class="mono" x="442" y="168" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">ACTIVE · 30 DAYS</text>
-        <text class="num" x="441" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">11</text>
-        
-        <text x="442" y="230" font-size="12.5" fill="#656d76">projects with commits</text>
-      </g><line x1="630" x2="630" y1="156" y2="228" stroke="#d8dee4"/><g class="fade" style="animation-delay:420ms">
-        <text class="mono" x="652" y="168" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">PRIVATE WORK</text>
-        <text class="num" x="651" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">1,993</text>
-        
-        <text x="652" y="230" font-size="12.5" fill="#656d76">contributions, unnamed</text>
-      </g><line x1="0" x2="840" y1="246" y2="246" stroke="#d8dee4"/><text class="mono" x="0" y="296" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">LANGUAGES</text><text class="mono" x="840" y="296" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="end">ACROSS 24 PROJECTS</text><line x1="0" x2="840" y1="310" y2="310" stroke="#d8dee4"/><rect class="fade" style="animation-delay:0ms" x="0.0" y="330" width="508.0" height="8" rx="2" fill="#3178c6"/><rect class="fade" style="animation-delay:60ms" x="511.0" y="330" width="186.3" height="8" rx="2" fill="#f1e05a"/><rect class="fade" style="animation-delay:120ms" x="700.3" y="330" width="100.0" height="8" rx="2" fill="#e34c26"/><rect class="fade" style="animation-delay:180ms" x="803.3" y="330" width="7.4" height="8" rx="2" fill="#00ADD8"/><rect class="fade" style="animation-delay:240ms" x="813.8" y="330" width="6.7" height="8" rx="2" fill="#663399"/><rect class="fade" style="animation-delay:300ms" x="823.4" y="330" width="6.3" height="8" rx="2" fill="#336790"/><rect class="fade" style="animation-delay:360ms" x="832.7" y="330" width="2.8" height="8" rx="2" fill="#3572A5"/><rect class="fade" style="animation-delay:420ms" x="838.5" y="330" width="2.0" height="8" rx="2" fill="#6e7681"/><circle cx="4" cy="365" r="4" fill="#3178c6"/>
-      <text class="mono" x="14" y="369" font-size="12" fill="#1f2328">TypeScript <tspan fill="#656d76">62%</tspan></text><circle cx="140.2" cy="365" r="4" fill="#f1e05a"/>
-      <text class="mono" x="150.2" y="369" font-size="12" fill="#1f2328">JavaScript <tspan fill="#656d76">23%</tspan></text><circle cx="276.4" cy="365" r="4" fill="#e34c26"/>
-      <text class="mono" x="286.4" y="369" font-size="12" fill="#1f2328">HTML <tspan fill="#656d76">12%</tspan></text><circle cx="368.79999999999995" cy="365" r="4" fill="#00ADD8"/>
-      <text class="mono" x="378.79999999999995" y="369" font-size="12" fill="#1f2328">Go <tspan fill="#656d76">0.9%</tspan></text><circle cx="453.9" cy="365" r="4" fill="#663399"/>
-      <text class="mono" x="463.9" y="369" font-size="12" fill="#1f2328">CSS <tspan fill="#656d76">0.8%</tspan></text><circle cx="546.3" cy="365" r="4" fill="#336790"/>
-      <text class="mono" x="556.3" y="369" font-size="12" fill="#1f2328">PLpgSQL <tspan fill="#656d76">0.8%</tspan></text>
+<text x="0" y="18" font-size="15" font-weight="600" fill="#1f2328">At a glance</text><text x="840" y="18" font-size="12.5" fill="#656d76" text-anchor="end">Updated Dec 10</text><line x1="0" x2="840" y1="34" y2="34" stroke="#d8dee4"/><g class="fade">
+    <text x="0" y="72" font-size="13.5" font-weight="500" fill="#656d76">Contributions in 2026</text>
+    <text class="num" x="-4" y="142" font-size="76" font-weight="700" letter-spacing="-3.5" fill="#1f2328">2,025</text>
+    <text x="0" y="174" font-size="13.5" fill="#656d76"><tspan fill="#1f2328" font-weight="600">66</tspan> active days<tspan fill="#d8dee4">   |   </tspan><tspan fill="#1f2328" font-weight="600">2,026</tspan> all time, since Mar 2025</text>
+  </g>
+  <line x1="420" x2="420" y1="56" y2="180" stroke="#d8dee4"/>
+  <line x1="630" x2="630" y1="56" y2="180" stroke="#d8dee4"/><g class="fade" style="animation-delay:120ms">
+    <text x="444" y="72" font-size="13.5" font-weight="500" fill="#656d76">Current streak</text>
+    <text class="num" x="442" y="132" font-size="46" font-weight="700" letter-spacing="-1.8" fill="#1f2328">9<tspan font-size="17" font-weight="500" letter-spacing="0" fill="#656d76"> days</tspan></text>
+    <circle class="pulse" cx="448" cy="169.5" r="4" fill="#1a7f37"/><text x="460" y="174" font-size="13.5" font-weight="500" fill="#1a7f37">Active today</text>
+  </g><g class="fade" style="animation-delay:180ms">
+    <text x="654" y="72" font-size="13.5" font-weight="500" fill="#656d76">Longest streak</text>
+    <text class="num" x="652" y="132" font-size="46" font-weight="700" letter-spacing="-1.8" fill="#1f2328">9<tspan font-size="17" font-weight="500" letter-spacing="0" fill="#656d76"> days</tspan></text>
+    <text x="654" y="174" font-size="13.5" fill="#656d76">Happening now</text>
+  </g><line x1="0" x2="840" y1="204" y2="204" stroke="#d8dee4"/><g class="fade" style="animation-delay:240ms">
+      <text x="0" y="242" font-size="13" font-weight="500" fill="#656d76">Repositories</text>
+      <text class="num" x="-1" y="280" font-size="30" font-weight="700" letter-spacing="-1.2" fill="#1f2328">10</text>
+      <rect x="0" y="294" width="162" height="4" rx="2" fill="#eaeef2"/><rect class="growx" style="animation-delay:300ms" x="0.0" y="294" width="79.0" height="4" rx="2" fill="#1a7f37" /><rect class="growx" style="animation-delay:420ms" x="81.0" y="294" width="81.0" height="4" rx="2" fill="#1a7f37" opacity=".4"/>
+      <text x="0" y="320" font-size="12.5" fill="#656d76" xml:space="preserve"><tspan font-size="10" fill="#1a7f37" fill-opacity="1" dy="-1">●</tspan><tspan dy="1"> </tspan>5 public   <tspan font-size="10" fill="#1a7f37" fill-opacity="0.4" dy="-1">●</tspan><tspan dy="1"> </tspan>5 private</text>
+    </g><line x1="210" x2="210" y1="228" y2="320" stroke="#d8dee4"/><g class="fade" style="animation-delay:310ms">
+      <text x="234" y="242" font-size="13" font-weight="500" fill="#656d76">Projects</text>
+      <text class="num" x="233" y="280" font-size="30" font-weight="700" letter-spacing="-1.2" fill="#1f2328">24</text>
+      <rect x="234" y="294" width="162" height="4" rx="2" fill="#eaeef2"/><rect class="growx" style="animation-delay:370ms" x="234.0" y="294" width="65.5" height="4" rx="2" fill="#1a7f37" /><rect class="growx" style="animation-delay:490ms" x="301.5" y="294" width="94.5" height="4" rx="2" fill="#1a7f37" opacity=".4"/>
+      <text x="234" y="320" font-size="12.5" fill="#656d76" xml:space="preserve"><tspan font-size="10" fill="#1a7f37" fill-opacity="1" dy="-1">●</tspan><tspan dy="1"> </tspan>10 mine   <tspan font-size="10" fill="#1a7f37" fill-opacity="0.4" dy="-1">●</tspan><tspan dy="1"> </tspan>14 with teams</text>
+    </g><line x1="420" x2="420" y1="228" y2="320" stroke="#d8dee4"/><g class="fade" style="animation-delay:380ms">
+      <text x="444" y="242" font-size="13" font-weight="500" fill="#656d76">Active, last 30 days</text>
+      <text class="num" x="443" y="280" font-size="30" font-weight="700" letter-spacing="-1.2" fill="#1f2328">11<tspan font-size="16" font-weight="500" letter-spacing="0" fill="#656d76"> / 24</tspan></text>
+      <rect x="444" y="294" width="162" height="4" rx="2" fill="#eaeef2"/><rect class="growx" style="animation-delay:440ms" x="444.0" y="294" width="74.3" height="4" rx="2" fill="#1a7f37" />
+      <text x="444" y="320" font-size="12.5" fill="#656d76">projects with my commits</text>
+    </g><line x1="630" x2="630" y1="228" y2="320" stroke="#d8dee4"/><g class="fade" style="animation-delay:450ms">
+      <text x="654" y="242" font-size="13" font-weight="500" fill="#656d76">Private work</text>
+      <text class="num" x="653" y="280" font-size="30" font-weight="700" letter-spacing="-1.2" fill="#1f2328">1,993</text>
+      <rect x="654" y="294" width="162" height="4" rx="2" fill="#eaeef2"/><rect class="growx" style="animation-delay:510ms" x="654.0" y="294" width="159.4" height="4" rx="2" fill="#1a7f37" />
+      <text x="654" y="320" font-size="12.5" fill="#656d76">98% of all contributions</text>
+    </g><line x1="0" x2="840" y1="344" y2="344" stroke="#d8dee4"/><text x="0" y="396" font-size="15" font-weight="600" fill="#1f2328">Languages</text><text x="840" y="396" font-size="12.5" fill="#656d76" text-anchor="end">Across 24 projects</text><line x1="0" x2="840" y1="412" y2="412" stroke="#d8dee4"/><rect class="fade" style="animation-delay:0ms" x="0.0" y="434" width="508.0" height="8" rx="2" fill="#3178c6"/><rect class="fade" style="animation-delay:60ms" x="511.0" y="434" width="186.3" height="8" rx="2" fill="#f1e05a"/><rect class="fade" style="animation-delay:120ms" x="700.3" y="434" width="100.0" height="8" rx="2" fill="#e34c26"/><rect class="fade" style="animation-delay:180ms" x="803.3" y="434" width="7.4" height="8" rx="2" fill="#00ADD8"/><rect class="fade" style="animation-delay:240ms" x="813.8" y="434" width="6.7" height="8" rx="2" fill="#663399"/><rect class="fade" style="animation-delay:300ms" x="823.4" y="434" width="6.3" height="8" rx="2" fill="#336790"/><rect class="fade" style="animation-delay:360ms" x="832.7" y="434" width="2.8" height="8" rx="2" fill="#3572A5"/><rect class="fade" style="animation-delay:420ms" x="838.5" y="434" width="2.0" height="8" rx="2" fill="#6e7681"/><circle cx="4" cy="468" r="4" fill="#3178c6"/>
+      <text x="14" y="472.5" font-size="13" font-weight="500" fill="#1f2328">TypeScript <tspan font-weight="400" fill="#656d76">62%</tspan></text><circle cx="138" cy="468" r="4" fill="#f1e05a"/>
+      <text x="148" y="472.5" font-size="13" font-weight="500" fill="#1f2328">JavaScript <tspan font-weight="400" fill="#656d76">23%</tspan></text><circle cx="272" cy="468" r="4" fill="#e34c26"/>
+      <text x="282" y="472.5" font-size="13" font-weight="500" fill="#1f2328">HTML <tspan font-weight="400" fill="#656d76">12%</tspan></text><circle cx="364" cy="468" r="4" fill="#00ADD8"/>
+      <text x="374" y="472.5" font-size="13" font-weight="500" fill="#1f2328">Go <tspan font-weight="400" fill="#656d76">0.9%</tspan></text><circle cx="449" cy="468" r="4" fill="#663399"/>
+      <text x="459" y="472.5" font-size="13" font-weight="500" fill="#1f2328">CSS <tspan font-weight="400" fill="#656d76">0.8%</tspan></text><circle cx="541" cy="468" r="4" fill="#336790"/>
+      <text x="551" y="472.5" font-size="13" font-weight="500" fill="#1f2328">PLpgSQL <tspan font-weight="400" fill="#656d76">0.8%</tspan></text>
 </svg>
