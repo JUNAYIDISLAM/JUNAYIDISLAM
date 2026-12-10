@@ -88,7 +88,10 @@ async function allRepos(field, args) {
   return out;
 }
 
-const owned = (await allRepos("repositories", "ownerAffiliations: [OWNER]")).filter((r) => !r.isFork);
+// Skip forks and this profile repo itself.
+const owned = (await allRepos("repositories", "ownerAffiliations: [OWNER]")).filter(
+  (r) => !r.isFork && r.name.toLowerCase() !== base.login.toLowerCase()
+);
 const others = await allRepos(
   "repositoriesContributedTo",
   "includeUserRepositories: false, contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, PULL_REQUEST_REVIEW, REPOSITORY]"
@@ -105,7 +108,6 @@ const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const totalAll = sum(years.map((y) => yearly[y].contributionCalendar.totalContributions));
 const totalYear = yearly[thisYear]?.contributionCalendar.totalContributions ?? 0;
 const privateAll = sum(years.map((y) => yearly[y].restrictedContributionsCount));
-const prsAll = sum(years.map((y) => yearly[y].totalPullRequestContributions));
 
 const todayKey = now.toISOString().slice(0, 10);
 const pastDays = days.filter((d) => d.date <= todayKey);
@@ -121,11 +123,6 @@ for (let i = pastDays.length - 1; i >= 0; i--) {
   else break;
 }
 const activeDays = pastDays.filter((d) => d.date.startsWith(String(thisYear)) && d.contributionCount > 0).length;
-const bestDay = pastDays.reduce((a, d) => (d.contributionCount > a.contributionCount ? d : a), { contributionCount: 0 });
-
-const monthly = Array.from({ length: 12 }, (_, m) =>
-  sum(pastDays.filter((d) => d.date.startsWith(`${thisYear}-${String(m + 1).padStart(2, "0")}`)).map((d) => d.contributionCount))
-);
 
 const ownedPublic = owned.filter((r) => !r.isPrivate).length;
 const ownedPrivate = owned.filter((r) => r.isPrivate).length;
@@ -146,194 +143,145 @@ if (langs.length > 8) {
   langs = [...langs.slice(0, 7), { name: "Other", color: "#6e7681", pct: sum(rest.map((l) => l.pct)) }];
 }
 
+const last30 = pastDays.slice(-30);
+const total30 = sum(last30.map((d) => d.contributionCount));
+
 // ---------- drawing ----------
+// Transparent backgrounds, hairlines, one accent colour. No gradients.
 
 const THEMES = {
-  dark: { bg: "#0d1117", card: "#161b22", border: "#30363d", text: "#e6edf3", muted: "#8b949e", faint: "#21262d", a1: "#58a6ff", a2: "#bc8cff", a3: "#3fb950", warm: "#f0883e" },
-  light: { bg: "#ffffff", card: "#f6f8fa", border: "#d0d7de", text: "#1f2328", muted: "#59636e", faint: "#eaeef2", a1: "#0969da", a2: "#8250df", a3: "#1a7f37", warm: "#bc4c00" },
+  dark: { text: "#e6edf3", muted: "#7d8590", line: "#30363d", track: "#21262d", accent: "#3fb950" },
+  light: { text: "#1f2328", muted: "#656d76", line: "#d8dee4", track: "#eaeef2", accent: "#1a7f37" },
 };
-const FONT = `-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
+const SANS = `Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
+const MONO = `ui-monospace, SFMono-Regular, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace`;
+const STACK = ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Prisma", "Tailwind CSS"];
+
 const fmt = (n) => n.toLocaleString("en-US");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const shortDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const sinceLabel = new Date(base.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-function frame(t, w, h, title, body, subtitle = "") {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${FONT}">
-<defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.a1}"/><stop offset="1" stop-color="${t.a2}"/></linearGradient>
-  <style>
-    .rise { animation: rise .7s ease-out backwards; }
-    .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .9s cubic-bezier(.2,.8,.2,1) backwards; }
-    .growx { transform-box: fill-box; transform-origin: left; animation: growx .9s cubic-bezier(.2,.8,.2,1) backwards; }
-    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-    @keyframes grow { from { transform: scaleY(0); } }
-    @keyframes growx { from { transform: scaleX(0); } }
-  </style>
-</defs>
-<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="14" fill="${t.bg}" stroke="${t.border}"/>
-${title ? `<text x="28" y="42" font-size="17" font-weight="700" fill="${t.text}">${esc(title)}</text>` : ""}
-${subtitle ? `<text x="${w - 28}" y="42" font-size="12" fill="${t.muted}" text-anchor="end">${esc(subtitle)}</text>` : ""}
+function svg(w, h, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${SANS}">
+<style>
+  .mono { font-family: ${MONO}; }
+  .num { font-variant-numeric: tabular-nums; }
+  .fade { animation: fade .6s ease-out backwards; }
+  .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes pulse { 50% { opacity: .35; } }
+</style>
 ${body}
 </svg>`;
 }
 
-function overview(t) {
-  const W = 840, H = 300;
-  const big = [
-    { v: fmt(totalYear), l: `Contributions in ${thisYear}`, s: `${activeDays} active days` },
-    { v: fmt(totalAll), l: "Total contributions", s: `since ${sinceLabel}` },
-    { v: `${current}`, l: "Current streak", s: current === 1 ? "day" : "days", c: t.warm },
-    { v: `${longest}`, l: "Longest streak", s: current >= longest && current > 0 ? "happening now" : longestEnd ? `ended ${shortDate(longestEnd)}` : "days" },
-  ];
-  const small = [
-    { v: owned.length, l: "Repositories", s: `${ownedPublic} public · ${ownedPrivate} private` },
-    { v: projects.length, l: "Projects worked on", s: `${others.length} with other teams` },
-    { v: activeProjects, l: "Active right now", s: "commits in last 30 days" },
-    { v: fmt(privateAll), l: "Private contributions", s: "counted, names hidden" },
-  ];
-  const cw = (W - 56 - 3 * 14) / 4;
-  let body = "";
-  big.forEach((b, i) => {
-    const x = 28 + i * (cw + 14);
-    body += `<g class="rise" style="animation-delay:${i * 90}ms">
-      <rect x="${x}" y="62" width="${cw}" height="104" rx="10" fill="${t.card}" stroke="${t.border}"/>
-      <text x="${x + 18}" y="106" font-size="32" font-weight="800" fill="${b.c ? b.c : "url(#g)"}">${b.v}</text>
-      <text x="${x + 18}" y="132" font-size="13" font-weight="600" fill="${t.text}">${esc(b.l)}</text>
-      <text x="${x + 18}" y="151" font-size="11.5" fill="${t.muted}">${esc(b.s)}</text>
-    </g>`;
-  });
-  small.forEach((b, i) => {
-    const x = 28 + i * (cw + 14);
-    body += `<g class="rise" style="animation-delay:${360 + i * 90}ms">
-      <rect x="${x}" y="180" width="${cw}" height="92" rx="10" fill="${t.card}" stroke="${t.border}"/>
-      <text x="${x + 18}" y="218" font-size="26" font-weight="800" fill="${t.text}">${b.v}</text>
-      <text x="${x + 18}" y="241" font-size="13" font-weight="600" fill="${t.text}">${esc(b.l)}</text>
-      <text x="${x + 18}" y="259" font-size="11.5" fill="${t.muted}">${esc(b.s)}</text>
-    </g>`;
-  });
-  return frame(t, W, H, "GitHub at a glance", body, `updated ${shortDate(todayKey)}, ${thisYear}`);
-}
-
-function activity(t) {
-  const W = 840, H = 270;
-  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const max = Math.max(1, ...monthly);
-  const left = 28, right = W - 28, top = 74, bottom = H - 46;
-  const slot = (right - left) / 12, bw = slot * 0.56;
-  let body = "";
-  for (let g = 0; g <= 3; g++) {
-    const y = bottom - ((bottom - top) * g) / 3;
-    body += `<line x1="${left}" x2="${right}" y1="${y}" y2="${y}" stroke="${t.faint}" stroke-dasharray="${g ? "3 4" : ""}"/>`;
-  }
-  monthly.forEach((v, m) => {
-    const x = left + m * slot + (slot - bw) / 2;
-    const h = v ? Math.max(3, ((bottom - top) * v) / max) : 0;
-    const future = m > now.getUTCMonth();
-    body += `<g>
-      ${h ? `<rect class="grow" style="animation-delay:${m * 60}ms" x="${x}" y="${bottom - h}" width="${bw}" height="${h}" rx="5" fill="url(#g)"/>` : ""}
-      ${v ? `<text class="rise" style="animation-delay:${400 + m * 60}ms" x="${x + bw / 2}" y="${bottom - h - 8}" font-size="11.5" font-weight="600" fill="${t.text}" text-anchor="middle">${fmt(v)}</text>` : ""}
-      <text x="${x + bw / 2}" y="${bottom + 20}" font-size="12" fill="${future ? t.border : t.muted}" text-anchor="middle">${names[m]}</text>
-    </g>`;
-  });
-  const best = bestDay.date ? `best day: ${fmt(bestDay.contributionCount)} on ${shortDate(bestDay.date)}` : "";
-  return frame(t, W, H, `Contributions by month · ${thisYear}`, body, best);
-}
-
-function years_(t) {
-  const W = 410, H = 270;
-  const max = Math.max(1, ...years.map((y) => yearly[y].contributionCalendar.totalContributions));
-  let body = "";
-  const rows = years.slice(-3);
-  const rowH = Math.min(34, (H - 190) / rows.length + 20);
-  rows.forEach((y, i) => {
-    const v = yearly[y].contributionCalendar.totalContributions;
-    const yy = 76 + i * rowH;
-    const w = Math.max(4, (250 * v) / max);
-    body += `<text x="28" y="${yy + 17}" font-size="13" font-weight="600" fill="${t.text}">${y}</text>
-      <rect x="76" y="${yy + 4}" width="250" height="18" rx="9" fill="${t.faint}"/>
-      <rect class="growx" style="animation-delay:${i * 120}ms" x="76" y="${yy + 4}" width="${w}" height="18" rx="9" fill="url(#g)"/>
-      <text x="${W - 28}" y="${yy + 17}" font-size="12.5" font-weight="600" fill="${t.text}" text-anchor="end">${fmt(v)}</text>`;
-  });
-  const activeAll = pastDays.filter((d) => d.contributionCount > 0).length;
-  const facts = [
-    { v: fmt(activeAll), l: "active days" },
-    { v: bestDay.date ? fmt(bestDay.contributionCount) : "0", l: "best day" },
-    { v: activeAll ? fmt(Math.round(totalAll / activeAll)) : "0", l: "per active day" },
-  ];
-  if (prsAll) facts[2] = { v: fmt(prsAll), l: "pull requests" };
-  facts.forEach((f, i) => {
-    const x = 28 + i * 122;
-    body += `<g class="rise" style="animation-delay:${300 + i * 90}ms">
-      <rect x="${x}" y="${H - 92}" width="110" height="64" rx="9" fill="${t.card}" stroke="${t.border}"/>
-      <text x="${x + 14}" y="${H - 60}" font-size="19" font-weight="800" fill="${t.text}">${f.v}</text>
-      <text x="${x + 14}" y="${H - 41}" font-size="11.5" fill="${t.muted}">${f.l}</text>
-    </g>`;
-  });
-  return frame(t, W, H, "Year by year", body);
-}
-
-function languages(t) {
-  const W = 410, H = 270;
-  let body = "";
-  let x = 28;
-  const barW = W - 56;
-  langs.forEach((l, i) => {
-    const w = (barW * l.pct) / 100;
-    body += `<rect class="growx" style="animation-delay:${i * 70}ms" x="${x}" y="66" width="${Math.max(w, 0)}" height="12" fill="${l.color}"/>`;
-    x += w;
-  });
-  body = `<clipPath id="bar"><rect x="28" y="66" width="${barW}" height="12" rx="6"/></clipPath><g clip-path="url(#bar)">${body}</g>`;
-  langs.forEach((l, i) => {
-    const col = i % 2, row = Math.floor(i / 2);
-    const lx = 28 + col * 182, ly = 112 + row * 34;
-    body += `<g class="rise" style="animation-delay:${300 + i * 60}ms">
-      <circle cx="${lx + 6}" cy="${ly - 4}" r="6" fill="${l.color}"/>
-      <text x="${lx + 20}" y="${ly}" font-size="13" font-weight="600" fill="${t.text}">${esc(l.name)}</text>
-      <text x="${lx + 168}" y="${ly}" font-size="12" fill="${t.muted}" text-anchor="end">${l.pct.toFixed(1)}%</text>
-    </g>`;
-  });
-  return frame(t, W, H, "Languages I write", body);
-}
+const label = (t, x, y, text, anchor = "start") =>
+  `<text class="mono" x="${x}" y="${y}" font-size="11" letter-spacing="1.2" fill="${t.muted}" text-anchor="${anchor}">${esc(text)}</text>`;
+const rule = (t, y, x1 = 0, x2 = 840) => `<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${t.line}"/>`;
 
 function header(t) {
-  const W = 840, H = 190;
-  const name = base.name || base.login;
-  const chips = ["Full-stack developer", "TypeScript · React · Next.js", "Dhaka, Bangladesh"];
-  let cx = 28, chipsSvg = "";
-  chips.forEach((c, i) => {
-    const w = c.length * 6.7 + 28;
-    chipsSvg += `<g class="rise" style="animation-delay:${250 + i * 90}ms">
-      <rect x="${cx}" y="124" width="${w}" height="30" rx="15" fill="${t.card}" stroke="${t.border}"/>
-      <text x="${cx + w / 2}" y="143.5" font-size="12.5" fill="${t.text}" text-anchor="middle">${esc(c)}</text></g>`;
-    cx += w + 10;
+  const W = 840, H = 172;
+  const status = `shipping ${activeProjects} projects now`;
+  return svg(W, H, `
+  <g class="fade">
+    <circle class="pulse" cx="${W - status.length * 7.25 - 12}" cy="26" r="4" fill="${t.accent}"/>
+    <text class="mono" x="${W}" y="30" font-size="12" fill="${t.muted}" text-anchor="end">${status}</text>
+  </g>
+  <text class="fade" x="-2" y="78" font-size="46" font-weight="700" letter-spacing="-1.6" fill="${t.text}">${esc(base.name || base.login)}</text>
+  <text class="fade" style="animation-delay:120ms" x="0" y="112" font-size="19" fill="${t.text}">Software Engineer<tspan fill="${t.muted}">  ·  Dhaka, Bangladesh</tspan></text>
+  ${rule(t, 138)}
+  <text class="mono fade" style="animation-delay:240ms" x="0" y="162" font-size="12.5" fill="${t.muted}">${STACK.map(esc).join(`<tspan fill="${t.line}">  /  </tspan>`)}</text>
+  `);
+}
+
+function stats(t) {
+  const W = 840;
+  let body = "";
+
+  // --- at a glance
+  body += label(t, 0, 16, "AT A GLANCE") + label(t, W, 16, `UPDATED ${shortDate(todayKey).toUpperCase()}`, "end") + rule(t, 30);
+  const cells = [
+    [
+      { l: `CONTRIBUTIONS ${thisYear}`, v: fmt(totalYear), s: `${activeDays} active days` },
+      { l: "ALL TIME", v: fmt(totalAll), s: `since ${sinceLabel}` },
+      { l: "CURRENT STREAK", v: `${current}`, u: current === 1 ? "day" : "days", live: current > 0 },
+      { l: "LONGEST STREAK", v: `${longest}`, u: longest === 1 ? "day" : "days", s: current >= longest && current > 0 ? "happening now" : longestEnd ? `ended ${shortDate(longestEnd)}` : "" },
+    ],
+    [
+      { l: "REPOSITORIES", v: `${owned.length}`, s: `${ownedPublic} public · ${ownedPrivate} private` },
+      { l: "PROJECTS", v: `${projects.length}`, s: `${others.length} with other teams` },
+      { l: "ACTIVE · 30 DAYS", v: `${activeProjects}`, s: "projects with commits" },
+      { l: "PRIVATE WORK", v: fmt(privateAll), s: "contributions, unnamed" },
+    ],
+  ];
+  const rowH = 108, colW = W / 4;
+  cells.forEach((row, r) => {
+    const top = 30 + r * rowH;
+    if (r) body += rule(t, top);
+    row.forEach((c, i) => {
+      const x = i * colW + (i ? 22 : 0);
+      if (i) body += `<line x1="${i * colW}" x2="${i * colW}" y1="${top + 18}" y2="${top + rowH - 18}" stroke="${t.line}"/>`;
+      body += `<g class="fade" style="animation-delay:${(r * 4 + i) * 60}ms">
+        ${label(t, x, top + 30, c.l)}
+        <text class="num" x="${x - 1}" y="${top + 70}" font-size="34" font-weight="600" letter-spacing="-1" fill="${t.text}">${c.v}${c.u ? `<tspan font-size="15" font-weight="400" letter-spacing="0" fill="${t.muted}"> ${c.u}</tspan>` : ""}</text>
+        ${c.live ? `<circle class="pulse" cx="${x + 4}" cy="${top + 88}" r="3.5" fill="${t.accent}"/><text x="${x + 14}" y="${top + 92}" font-size="12.5" fill="${t.muted}">active today</text>` : ""}
+        ${c.s ? `<text x="${x}" y="${top + 92}" font-size="12.5" fill="${t.muted}">${esc(c.s)}</text>` : ""}
+      </g>`;
+    });
   });
-  const body = `
-  <g opacity=".5">${Array.from({ length: 14 }, (_, i) => `<circle cx="${560 + (i % 7) * 38}" cy="${46 + Math.floor(i / 7) * 38}" r="2" fill="${t.border}"/>`).join("")}</g>
-  <text class="rise" x="28" y="70" font-size="13" font-weight="600" fill="${t.muted}" letter-spacing="2">HI, I'M</text>
-  <text class="rise" style="animation-delay:120ms" x="26" y="108" font-size="38" font-weight="800" fill="url(#g)">${esc(name)}</text>
-  ${chipsSvg}
-  <g class="rise" style="animation-delay:600ms">
-    <circle cx="${W - 196}" cy="139" r="5" fill="${t.a3}"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
-    <text x="${W - 184}" y="143.5" font-size="12.5" fill="${t.muted}">Building ${activeProjects} projects right now</text>
-  </g>`;
-  return frame(t, W, H, "", body);
+  let y = 30 + 2 * rowH;
+  body += rule(t, y);
+
+  // --- last 30 days
+  y += 50;
+  body += label(t, 0, y, "LAST 30 DAYS") + label(t, W, y, `${fmt(total30)} CONTRIBUTIONS`, "end") + rule(t, y + 14);
+  const chartTop = y + 40, chartH = 96, base_ = chartTop + chartH;
+  const max = Math.max(1, ...last30.map((d) => d.contributionCount));
+  const slot = W / last30.length, bw = slot - 8;
+  last30.forEach((d, i) => {
+    const x = i * slot + 4;
+    const v = d.contributionCount;
+    const h = v ? Math.max(3, (chartH * v) / max) : 2;
+    body += `<rect class="${v ? "grow" : ""}" style="animation-delay:${i * 18}ms" x="${x.toFixed(1)}" y="${(base_ - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${v ? t.accent : t.track}"/>`;
+    if (v === max) body += `<text class="mono num fade" x="${(x + bw / 2).toFixed(1)}" y="${(base_ - h - 8).toFixed(1)}" font-size="11" fill="${t.text}" text-anchor="middle">${fmt(v)}</text>`;
+  });
+  [0, 7, 14, 21, last30.length - 1].forEach((i, k, arr) => {
+    if (!last30[i]) return;
+    const anchor = k === 0 ? "start" : k === arr.length - 1 ? "end" : "middle";
+    const x = k === 0 ? 4 : k === arr.length - 1 ? W - 4 : i * slot + slot / 2;
+    body += label(t, x, base_ + 22, shortDate(last30[i].date).toUpperCase(), anchor);
+  });
+  y = base_ + 22;
+
+  // --- languages
+  y += 50;
+  body += label(t, 0, y, "LANGUAGES") + label(t, W, y, `ACROSS ${projects.length} PROJECTS`, "end") + rule(t, y + 14);
+  const shown = langs.filter((l) => l.pct >= 0.5 || l.name === "Other").slice(0, 6);
+  let x = 0;
+  const barY = y + 34, gap = 3, usable = W - gap * (langs.length - 1);
+  langs.forEach((l, i) => {
+    const w = Math.max(2, (usable * l.pct) / 100);
+    body += `<rect class="fade" style="animation-delay:${i * 60}ms" x="${x.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="8" rx="2" fill="${l.color}"/>`;
+    x += w + gap;
+  });
+  let lx = 0;
+  shown.forEach((l) => {
+    const text = `${l.name} ${l.pct < 1 ? l.pct.toFixed(1) : Math.round(l.pct)}%`;
+    body += `<circle cx="${lx + 4}" cy="${barY + 35}" r="4" fill="${l.color}"/>
+      <text class="mono" x="${lx + 14}" y="${barY + 39}" font-size="12" fill="${t.text}">${esc(l.name)} <tspan fill="${t.muted}">${l.pct < 1 ? l.pct.toFixed(1) : Math.round(l.pct)}%</tspan></text>`;
+    lx += text.length * 7.3 + 34;
+  });
+  const H = barY + 52;
+  return svg(W, H, body);
 }
 
 await mkdir(OUT, { recursive: true });
 for (const [mode, t] of Object.entries(THEMES)) {
   await writeFile(new URL(`header-${mode}.svg`, OUT), header(t));
-  await writeFile(new URL(`overview-${mode}.svg`, OUT), overview(t));
-  await writeFile(new URL(`activity-${mode}.svg`, OUT), activity(t));
-  await writeFile(new URL(`years-${mode}.svg`, OUT), years_(t));
-  await writeFile(new URL(`languages-${mode}.svg`, OUT), languages(t));
+  await writeFile(new URL(`stats-${mode}.svg`, OUT), stats(t));
 }
 
-console.log(
-  JSON.stringify(
-    { totalYear, totalAll, current, longest, owned: owned.length, ownedPublic, ownedPrivate, projects: projects.length, activeProjects, privateAll,
-      langs: langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`) },
-    null,
-    2
-  )
-);
+console.log(JSON.stringify({ totalYear, totalAll, current, longest, owned: owned.length, projects: projects.length, activeProjects, privateAll, total30 }));
