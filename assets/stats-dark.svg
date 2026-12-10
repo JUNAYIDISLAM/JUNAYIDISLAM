@@ -11,12 +11,12 @@
 </style>
 <text class="mono" x="0" y="16" font-size="11" letter-spacing="1.2" fill="#7d8590" text-anchor="start">AT A GLANCE</text><text class="mono" x="840" y="16" font-size="11" letter-spacing="1.2" fill="#7d8590" text-anchor="end">UPDATED DEC 10</text><line x1="0" x2="840" y1="30" y2="30" stroke="#30363d"/><g class="fade" style="animation-delay:0ms">
         <text class="mono" x="0" y="60" font-size="11" letter-spacing="1.2" fill="#7d8590" text-anchor="start">CONTRIBUTIONS 2026</text>
-        <text class="num" x="-1" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#e6edf3">2,020</text>
+        <text class="num" x="-1" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#e6edf3">2,023</text>
         
         <text x="0" y="122" font-size="12.5" fill="#7d8590">66 active days</text>
       </g><line x1="210" x2="210" y1="48" y2="120" stroke="#30363d"/><g class="fade" style="animation-delay:60ms">
         <text class="mono" x="232" y="60" font-size="11" letter-spacing="1.2" fill="#7d8590" text-anchor="start">ALL TIME</text>
-        <text class="num" x="231" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#e6edf3">2,021</text>
+        <text class="num" x="231" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#e6edf3">2,024</text>
         
         <text x="232" y="122" font-size="12.5" fill="#7d8590">since Mar 2025</text>
       </g><line x1="420" x2="420" y1="48" y2="120" stroke="#30363d"/><g class="fade" style="animation-delay:120ms">

@@ -160,7 +160,6 @@ const THEMES = {
 };
 const SANS = `Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
 const MONO = `ui-monospace, SFMono-Regular, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace`;
-const STACK = ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Prisma", "Tailwind CSS"];
 
 const fmt = (n) => n.toLocaleString("en-US");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -188,7 +187,7 @@ const label = (t, x, y, text, anchor = "start") =>
 const rule = (t, y, x1 = 0, x2 = 840) => `<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${t.line}"/>`;
 
 function header(t) {
-  const W = 840, H = 172;
+  const W = 840, H = 124;
   const status = `shipping ${activeProjects} projects now`;
   return svg(W, H, `
   <g class="fade">
@@ -197,8 +196,6 @@ function header(t) {
   </g>
   <text class="fade" x="-2" y="78" font-size="46" font-weight="700" letter-spacing="-1.6" fill="${t.text}">${esc(base.name || base.login)}</text>
   <text class="fade" style="animation-delay:120ms" x="0" y="112" font-size="19" fill="${t.text}">Software Engineer<tspan fill="${t.muted}">  ·  Dhaka, Bangladesh</tspan></text>
-  ${rule(t, 138)}
-  <text class="mono fade" style="animation-delay:240ms" x="0" y="162" font-size="12.5" fill="${t.muted}">${STACK.map(esc).join(`<tspan fill="${t.line}">  /  </tspan>`)}</text>
   `);
 }
 
