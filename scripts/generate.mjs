@@ -24,7 +24,11 @@ async function gql(query, variables = {}) {
     body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
-  if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors || json));
+  // Run logs of a public repo are public, so never print GitHub's error details (they can name repos).
+  if (!res.ok || json.errors) {
+    console.error(`GitHub API request failed (HTTP ${res.status}).`);
+    process.exit(1);
+  }
   return json.data;
 }
 
