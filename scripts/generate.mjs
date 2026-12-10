@@ -99,9 +99,8 @@ const contributed = await allRepos(
   "includeUserRepositories: false, contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, PULL_REQUEST_REVIEW, REPOSITORY]"
 );
 const isMine = (r) => r.nameWithOwner.split("/")[0].toLowerCase() === base.login.toLowerCase();
-const isProfileRepo = (r) => r.nameWithOwner.toLowerCase() === `${base.login}/${base.login}`.toLowerCase();
-// Skip this profile repo and personal forks of other people's code.
-const owned = accessible.filter((r) => isMine(r) && !r.isFork && !isProfileRepo(r));
+// Count every repo the user owns, the same way GitHub's Repositories tab does.
+const owned = accessible.filter(isMine);
 const others = [...accessible, ...contributed].filter((r) => !isMine(r));
 
 const seen = new Set();

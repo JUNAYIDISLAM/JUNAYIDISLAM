@@ -11,12 +11,12 @@
 </style>
 <text class="mono" x="0" y="16" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">AT A GLANCE</text><text class="mono" x="840" y="16" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="end">UPDATED DEC 10</text><line x1="0" x2="840" y1="30" y2="30" stroke="#d8dee4"/><g class="fade" style="animation-delay:0ms">
         <text class="mono" x="0" y="60" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">CONTRIBUTIONS 2026</text>
-        <text class="num" x="-1" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">2,023</text>
+        <text class="num" x="-1" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">2,024</text>
         
         <text x="0" y="122" font-size="12.5" fill="#656d76">66 active days</text>
       </g><line x1="210" x2="210" y1="48" y2="120" stroke="#d8dee4"/><g class="fade" style="animation-delay:60ms">
         <text class="mono" x="232" y="60" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">ALL TIME</text>
-        <text class="num" x="231" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">2,024</text>
+        <text class="num" x="231" y="100" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">2,025</text>
         
         <text x="232" y="122" font-size="12.5" fill="#656d76">since Mar 2025</text>
       </g><line x1="420" x2="420" y1="48" y2="120" stroke="#d8dee4"/><g class="fade" style="animation-delay:120ms">
@@ -31,17 +31,17 @@
         <text x="652" y="122" font-size="12.5" fill="#656d76">happening now</text>
       </g><line x1="0" x2="840" y1="138" y2="138" stroke="#d8dee4"/><g class="fade" style="animation-delay:240ms">
         <text class="mono" x="0" y="168" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">REPOSITORIES</text>
-        <text class="num" x="-1" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">9</text>
+        <text class="num" x="-1" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">10</text>
         
-        <text x="0" y="230" font-size="12.5" fill="#656d76">4 public · 5 private</text>
+        <text x="0" y="230" font-size="12.5" fill="#656d76">5 public · 5 private</text>
       </g><line x1="210" x2="210" y1="156" y2="228" stroke="#d8dee4"/><g class="fade" style="animation-delay:300ms">
         <text class="mono" x="232" y="168" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">PROJECTS</text>
-        <text class="num" x="231" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">23</text>
+        <text class="num" x="231" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">24</text>
         
         <text x="232" y="230" font-size="12.5" fill="#656d76">14 with other teams</text>
       </g><line x1="420" x2="420" y1="156" y2="228" stroke="#d8dee4"/><g class="fade" style="animation-delay:360ms">
         <text class="mono" x="442" y="168" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">ACTIVE · 30 DAYS</text>
-        <text class="num" x="441" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">10</text>
+        <text class="num" x="441" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">11</text>
         
         <text x="442" y="230" font-size="12.5" fill="#656d76">projects with commits</text>
       </g><line x1="630" x2="630" y1="156" y2="228" stroke="#d8dee4"/><g class="fade" style="animation-delay:420ms">
@@ -49,7 +49,7 @@
         <text class="num" x="651" y="208" font-size="34" font-weight="600" letter-spacing="-1" fill="#1f2328">1,993</text>
         
         <text x="652" y="230" font-size="12.5" fill="#656d76">contributions, unnamed</text>
-      </g><line x1="0" x2="840" y1="246" y2="246" stroke="#d8dee4"/><text class="mono" x="0" y="296" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">LANGUAGES</text><text class="mono" x="840" y="296" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="end">ACROSS 23 PROJECTS</text><line x1="0" x2="840" y1="310" y2="310" stroke="#d8dee4"/><rect class="fade" style="animation-delay:0ms" x="0.0" y="330" width="508.1" height="8" rx="2" fill="#3178c6"/><rect class="fade" style="animation-delay:60ms" x="511.1" y="330" width="186.3" height="8" rx="2" fill="#f1e05a"/><rect class="fade" style="animation-delay:120ms" x="700.3" y="330" width="100.0" height="8" rx="2" fill="#e34c26"/><rect class="fade" style="animation-delay:180ms" x="803.3" y="330" width="7.4" height="8" rx="2" fill="#00ADD8"/><rect class="fade" style="animation-delay:240ms" x="813.8" y="330" width="6.7" height="8" rx="2" fill="#663399"/><rect class="fade" style="animation-delay:300ms" x="823.4" y="330" width="6.3" height="8" rx="2" fill="#336790"/><rect class="fade" style="animation-delay:360ms" x="832.7" y="330" width="2.8" height="8" rx="2" fill="#3572A5"/><rect class="fade" style="animation-delay:420ms" x="838.5" y="330" width="2.0" height="8" rx="2" fill="#6e7681"/><circle cx="4" cy="365" r="4" fill="#3178c6"/>
+      </g><line x1="0" x2="840" y1="246" y2="246" stroke="#d8dee4"/><text class="mono" x="0" y="296" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="start">LANGUAGES</text><text class="mono" x="840" y="296" font-size="11" letter-spacing="1.2" fill="#656d76" text-anchor="end">ACROSS 24 PROJECTS</text><line x1="0" x2="840" y1="310" y2="310" stroke="#d8dee4"/><rect class="fade" style="animation-delay:0ms" x="0.0" y="330" width="508.0" height="8" rx="2" fill="#3178c6"/><rect class="fade" style="animation-delay:60ms" x="511.0" y="330" width="186.3" height="8" rx="2" fill="#f1e05a"/><rect class="fade" style="animation-delay:120ms" x="700.3" y="330" width="100.0" height="8" rx="2" fill="#e34c26"/><rect class="fade" style="animation-delay:180ms" x="803.3" y="330" width="7.4" height="8" rx="2" fill="#00ADD8"/><rect class="fade" style="animation-delay:240ms" x="813.8" y="330" width="6.7" height="8" rx="2" fill="#663399"/><rect class="fade" style="animation-delay:300ms" x="823.4" y="330" width="6.3" height="8" rx="2" fill="#336790"/><rect class="fade" style="animation-delay:360ms" x="832.7" y="330" width="2.8" height="8" rx="2" fill="#3572A5"/><rect class="fade" style="animation-delay:420ms" x="838.5" y="330" width="2.0" height="8" rx="2" fill="#6e7681"/><circle cx="4" cy="365" r="4" fill="#3178c6"/>
       <text class="mono" x="14" y="369" font-size="12" fill="#1f2328">TypeScript <tspan fill="#656d76">62%</tspan></text><circle cx="140.2" cy="365" r="4" fill="#f1e05a"/>
       <text class="mono" x="150.2" y="369" font-size="12" fill="#1f2328">JavaScript <tspan fill="#656d76">23%</tspan></text><circle cx="276.4" cy="365" r="4" fill="#e34c26"/>
       <text class="mono" x="286.4" y="369" font-size="12" fill="#1f2328">HTML <tspan fill="#656d76">12%</tspan></text><circle cx="368.79999999999995" cy="365" r="4" fill="#00ADD8"/>
