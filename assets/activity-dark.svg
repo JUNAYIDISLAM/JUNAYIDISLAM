@@ -50,16 +50,16 @@
       <text class="rise" style="animation-delay:880ms" x="583.3333333333333" y="213" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">8</text>
       <text x="583.3333333333333" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Sep</text>
     </g><g>
-      <rect class="grow" style="animation-delay:540ms" x="630.3733333333333" y="218.41095890410958" width="36.586666666666666" height="5.589041095890411" rx="5" fill="url(#g)"/>
-      <text class="rise" style="animation-delay:940ms" x="648.6666666666666" y="210.41095890410958" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">68</text>
+      <rect class="grow" style="animation-delay:540ms" x="630.3733333333333" y="218.41707717569787" width="36.586666666666666" height="5.582922824302135" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:940ms" x="648.6666666666666" y="210.41707717569787" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">68</text>
       <text x="648.6666666666666" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Oct</text>
     </g><g>
-      <rect class="grow" style="animation-delay:600ms" x="695.7066666666666" y="216.43835616438355" width="36.586666666666666" height="7.561643835616438" rx="5" fill="url(#g)"/>
-      <text class="rise" style="animation-delay:1000ms" x="713.9999999999999" y="208.43835616438355" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">92</text>
+      <rect class="grow" style="animation-delay:600ms" x="695.7066666666666" y="216.44663382594416" width="36.586666666666666" height="7.553366174055829" rx="5" fill="url(#g)"/>
+      <text class="rise" style="animation-delay:1000ms" x="713.9999999999999" y="208.44663382594416" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">92</text>
       <text x="713.9999999999999" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Nov</text>
     </g><g>
       <rect class="grow" style="animation-delay:660ms" x="761.04" y="74" width="36.586666666666666" height="150" rx="5" fill="url(#g)"/>
-      <text class="rise" style="animation-delay:1060ms" x="779.3333333333333" y="66" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">1,825</text>
+      <text class="rise" style="animation-delay:1060ms" x="779.3333333333333" y="66" font-size="11.5" font-weight="600" fill="#e6edf3" text-anchor="middle">1,827</text>
       <text x="779.3333333333333" y="244" font-size="12" fill="#8b949e" text-anchor="middle">Dec</text>
     </g>
 </svg>

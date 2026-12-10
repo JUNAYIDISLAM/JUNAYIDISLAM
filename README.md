@@ -24,11 +24,6 @@ I build full-stack web apps with **TypeScript, React and Next.js**, backed by **
   <img alt="Languages used across my projects" src="assets/languages-light.svg" width="49%">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/top-repos-dark.svg">
-  <img alt="My top repositories by commits" src="assets/top-repos-light.svg" width="100%">
-</picture>
-
 ### Tech I work with
 
 <p>

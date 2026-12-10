@@ -131,11 +131,6 @@ const ownedPublic = owned.filter((r) => !r.isPrivate).length;
 const ownedPrivate = owned.filter((r) => r.isPrivate).length;
 const activeProjects = projects.filter((r) => recentIn(r) > 0 || Date.parse(r.pushedAt) > now - 30 * DAY && !r.isArchived && commitsIn(r) > 0).length;
 
-const top = [...projects]
-  .filter((r) => commitsIn(r) > 0)
-  .sort((a, b) => commitsIn(b) - commitsIn(a))
-  .slice(0, 6);
-
 const langBytes = new Map();
 for (const r of projects) {
   for (const e of r.languages.edges) {
@@ -301,34 +296,6 @@ function languages(t) {
   return frame(t, W, H, "Languages I write", body);
 }
 
-function topRepos(t) {
-  const W = 840, rowH = 46, H = 80 + Math.max(1, top.length) * rowH + 14;
-  const max = Math.max(1, ...top.map(commitsIn));
-  let body = "";
-  let privateN = 0;
-  top.forEach((r, i) => {
-    const y = 66 + i * rowH;
-    const name = r.name.length > 20 ? r.name.slice(0, 19) + "…" : r.name;
-    const label = r.isPrivate ? `Private project ${String.fromCharCode(65 + privateN++)}` : name;
-    const lang = r.primaryLanguage;
-    const w = Math.max(6, (280 * commitsIn(r)) / max);
-    const badge = r.isPrivate ? "Private" : "Public";
-    const bw = r.isPrivate ? 54 : 50;
-    body += `<g class="rise" style="animation-delay:${i * 80}ms">
-      <rect x="28" y="${y}" width="${W - 56}" height="${rowH - 8}" rx="9" fill="${t.card}" stroke="${t.border}"/>
-      <text x="46" y="${y + 24}" font-size="14" font-weight="700" fill="${r.isPrivate ? t.muted : t.a1}">${esc(label)}</text>
-      <rect x="236" y="${y + 10}" width="${bw}" height="19" rx="9.5" fill="none" stroke="${t.border}"/>
-      <text x="${236 + bw / 2}" y="${y + 23.5}" font-size="11" fill="${t.muted}" text-anchor="middle">${badge}</text>
-      ${lang ? `<circle cx="342" cy="${y + 19}" r="5.5" fill="${lang.color || t.muted}"/><text x="354" y="${y + 23.5}" font-size="12.5" fill="${t.muted}">${esc(lang.name)}</text>` : ""}
-      <rect x="460" y="${y + 13}" width="280" height="12" rx="6" fill="${t.faint}"/>
-      <rect class="growx" style="animation-delay:${200 + i * 80}ms" x="460" y="${y + 13}" width="${w}" height="12" rx="6" fill="url(#g)"/>
-      <text x="${W - 44}" y="${y + 23.5}" font-size="12.5" font-weight="600" fill="${t.text}" text-anchor="end">${fmt(commitsIn(r))}</text>
-    </g>`;
-  });
-  if (!top.length) body += `<text x="28" y="90" font-size="13" fill="${t.muted}">No commits found yet.</text>`;
-  return frame(t, W, H, "Top repositories", body, "by my commits · private names hidden");
-}
-
 function header(t) {
   const W = 840, H = 190;
   const name = base.name || base.login;
@@ -360,13 +327,12 @@ for (const [mode, t] of Object.entries(THEMES)) {
   await writeFile(new URL(`activity-${mode}.svg`, OUT), activity(t));
   await writeFile(new URL(`years-${mode}.svg`, OUT), years_(t));
   await writeFile(new URL(`languages-${mode}.svg`, OUT), languages(t));
-  await writeFile(new URL(`top-repos-${mode}.svg`, OUT), topRepos(t));
 }
 
 console.log(
   JSON.stringify(
     { totalYear, totalAll, current, longest, owned: owned.length, ownedPublic, ownedPrivate, projects: projects.length, activeProjects, privateAll,
-      top: top.map((r) => ({ name: r.isPrivate ? "(private)" : r.name, commits: commitsIn(r) })), langs: langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`) },
+      langs: langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`) },
     null,
     2
   )
