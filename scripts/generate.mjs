@@ -299,23 +299,42 @@ function stats(t) {
   return svg(W, barY + 52, body);
 }
 
-await mkdir(OUT, { recursive: true });
-const hashes = {};
-for (const [mode, t] of Object.entries(THEMES)) {
-  for (const [name, draw] of [["header", header], ["stats", stats]]) {
-    const file = `${name}-${mode}.svg`;
-    const content = draw(t);
-    await writeFile(new URL(file, OUT), content);
-    hashes[file] = createHash("sha1").update(content).digest("hex").slice(0, 8);
+// Safety check: stop before writing anything if a private repo's name or a team owner's name
+// ended up in the output. A false alarm only skips one update; a leak would be public.
+const secretNames = new Set();
+for (const r of projects) {
+  const [owner, name] = r.nameWithOwner.split("/");
+  if (r.isPrivate) secretNames.add(name);
+  if (owner.toLowerCase() !== base.login.toLowerCase()) secretNames.add(owner);
+}
+const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function assertNoPrivateNames(text) {
+  for (const n of secretNames) {
+    if (n.length >= 3 && new RegExp(`(^|[^\\w-])${reEscape(n)}($|[^\\w-])`, "i").test(text)) {
+      console.error("Stopped: the output would reveal a private repository. Nothing was written.");
+      process.exit(1);
+    }
   }
 }
 
+// Build everything first, check it all, and only then write, so a failed check leaves no partial files.
+const outputs = {};
+for (const [mode, t] of Object.entries(THEMES)) {
+  outputs[`header-${mode}.svg`] = header(t);
+  outputs[`stats-${mode}.svg`] = stats(t);
+}
+const hashes = Object.fromEntries(
+  Object.entries(outputs).map(([file, content]) => [file, createHash("sha1").update(content).digest("hex").slice(0, 8)])
+);
 // GitHub and browsers cache images by URL, so give each image a version that changes with its content.
 const readmeUrl = new URL("../README.md", import.meta.url);
-const readme = await readFile(readmeUrl, "utf8");
-await writeFile(
-  readmeUrl,
-  readme.replace(/assets\/([\w-]+\.svg)(\?v=\w+)?/g, (m, file) => (hashes[file] ? `assets/${file}?v=${hashes[file]}` : m))
+const readme = (await readFile(readmeUrl, "utf8")).replace(/assets\/([\w-]+\.svg)(\?v=\w+)?/g, (m, file) =>
+  hashes[file] ? `assets/${file}?v=${hashes[file]}` : m
 );
+for (const text of [...Object.values(outputs), readme]) assertNoPrivateNames(text);
+
+await mkdir(OUT, { recursive: true });
+for (const [file, content] of Object.entries(outputs)) await writeFile(new URL(file, OUT), content);
+await writeFile(readmeUrl, readme);
 
 console.log(JSON.stringify({ totalYear, totalAll, current, longest, owned: owned.length, projects: projects.length, activeProjects, privateAll }));

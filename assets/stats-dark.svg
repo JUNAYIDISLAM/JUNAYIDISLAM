@@ -11,8 +11,8 @@
 </style>
 <text x="0" y="18" font-size="15" font-weight="600" fill="#e6edf3">At a glance</text><text x="840" y="18" font-size="12.5" fill="#7d8590" text-anchor="end">Updated Dec 10</text><line x1="0" x2="840" y1="34" y2="34" stroke="#30363d"/><g class="fade">
     <text x="0" y="72" font-size="13.5" font-weight="500" fill="#7d8590">Contributions in 2026</text>
-    <text class="num" x="-4" y="142" font-size="76" font-weight="700" letter-spacing="-3.5" fill="#e6edf3">2,026</text>
-    <text x="0" y="174" font-size="13.5" fill="#7d8590"><tspan fill="#e6edf3" font-weight="600">66</tspan> active days<tspan fill="#30363d">   |   </tspan><tspan fill="#e6edf3" font-weight="600">2,027</tspan> all time, since Mar 2025</text>
+    <text class="num" x="-4" y="142" font-size="76" font-weight="700" letter-spacing="-3.5" fill="#e6edf3">2,027</text>
+    <text x="0" y="174" font-size="13.5" fill="#7d8590"><tspan fill="#e6edf3" font-weight="600">66</tspan> active days<tspan fill="#30363d">   |   </tspan><tspan fill="#e6edf3" font-weight="600">2,028</tspan> all time, since Mar 2025</text>
   </g>
   <line x1="420" x2="420" y1="56" y2="180" stroke="#30363d"/>
   <line x1="630" x2="630" y1="56" y2="180" stroke="#30363d"/><g class="fade" style="animation-delay:120ms">
@@ -41,7 +41,7 @@
     </g><line x1="630" x2="630" y1="228" y2="320" stroke="#30363d"/><g class="fade" style="animation-delay:450ms">
       <text x="654" y="242" font-size="13" font-weight="500" fill="#7d8590">Private work</text>
       <text class="num" x="653" y="280" font-size="30" font-weight="700" letter-spacing="-1.2" fill="#e6edf3">1,993</text>
-      <rect x="654" y="294" width="162" height="4" rx="2" fill="#21262d"/><rect class="growx" style="animation-delay:510ms" x="654.0" y="294" width="159.3" height="4" rx="2" fill="#3fb950" />
+      <rect x="654" y="294" width="162" height="4" rx="2" fill="#21262d"/><rect class="growx" style="animation-delay:510ms" x="654.0" y="294" width="159.2" height="4" rx="2" fill="#3fb950" />
       <text x="654" y="320" font-size="12.5" fill="#7d8590">98% of all contributions</text>
     </g><line x1="0" x2="840" y1="344" y2="344" stroke="#30363d"/><text x="0" y="396" font-size="15" font-weight="600" fill="#e6edf3">Languages</text><text x="840" y="396" font-size="12.5" fill="#7d8590" text-anchor="end">Across 24 projects</text><line x1="0" x2="840" y1="412" y2="412" stroke="#30363d"/><rect class="fade" style="animation-delay:0ms" x="0.0" y="434" width="508.1" height="8" rx="2" fill="#3178c6"/><rect class="fade" style="animation-delay:60ms" x="511.1" y="434" width="186.3" height="8" rx="2" fill="#f1e05a"/><rect class="fade" style="animation-delay:120ms" x="700.3" y="434" width="100.0" height="8" rx="2" fill="#e34c26"/><rect class="fade" style="animation-delay:180ms" x="803.3" y="434" width="7.4" height="8" rx="2" fill="#00ADD8"/><rect class="fade" style="animation-delay:240ms" x="813.8" y="434" width="6.7" height="8" rx="2" fill="#663399"/><rect class="fade" style="animation-delay:300ms" x="823.4" y="434" width="6.3" height="8" rx="2" fill="#336790"/><rect class="fade" style="animation-delay:360ms" x="832.7" y="434" width="2.8" height="8" rx="2" fill="#3572A5"/><rect class="fade" style="animation-delay:420ms" x="838.5" y="434" width="2.0" height="8" rx="2" fill="#6e7681"/><circle cx="4" cy="468" r="4" fill="#3178c6"/>
       <text x="14" y="472.5" font-size="13" font-weight="500" fill="#e6edf3">TypeScript <tspan font-weight="400" fill="#7d8590">62%</tspan></text><circle cx="138" cy="468" r="4" fill="#f1e05a"/>
