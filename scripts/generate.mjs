@@ -4,7 +4,8 @@
 // Usage: STATS_TOKEN=<token> node scripts/generate.mjs
 // The token needs the `repo` and `read:user` scopes so private work is counted.
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const TOKEN = process.env.STATS_TOKEN || process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 if (!TOKEN) {
@@ -88,14 +89,20 @@ async function allRepos(field, args) {
   return out;
 }
 
-// Skip forks and this profile repo itself.
-const owned = (await allRepos("repositories", "ownerAffiliations: [OWNER]")).filter(
-  (r) => !r.isFork && r.name.toLowerCase() !== base.login.toLowerCase()
+// Every repo the user owns or is a collaborator on, plus any others GitHub says they contributed to.
+const accessible = await allRepos(
+  "repositories",
+  "affiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]"
 );
-const others = await allRepos(
+const contributed = await allRepos(
   "repositoriesContributedTo",
   "includeUserRepositories: false, contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, PULL_REQUEST_REVIEW, REPOSITORY]"
 );
+const isMine = (r) => r.nameWithOwner.split("/")[0].toLowerCase() === base.login.toLowerCase();
+const isProfileRepo = (r) => r.nameWithOwner.toLowerCase() === `${base.login}/${base.login}`.toLowerCase();
+// Skip this profile repo and personal forks of other people's code.
+const owned = accessible.filter((r) => isMine(r) && !r.isFork && !isProfileRepo(r));
+const others = [...accessible, ...contributed].filter((r) => !isMine(r));
 
 const seen = new Set();
 const projects = [...owned, ...others].filter((r) => !seen.has(r.nameWithOwner) && seen.add(r.nameWithOwner));
@@ -210,7 +217,7 @@ function stats(t) {
     ],
     [
       { l: "REPOSITORIES", v: `${owned.length}`, s: `${ownedPublic} public · ${ownedPrivate} private` },
-      { l: "PROJECTS", v: `${projects.length}`, s: `${others.length} with other teams` },
+      { l: "PROJECTS", v: `${projects.length}`, s: `${projects.length - owned.length} with other teams` },
       { l: "ACTIVE · 30 DAYS", v: `${activeProjects}`, s: "projects with commits" },
       { l: "PRIVATE WORK", v: fmt(privateAll), s: "contributions, unnamed" },
     ],
@@ -256,9 +263,22 @@ function stats(t) {
 }
 
 await mkdir(OUT, { recursive: true });
+const hashes = {};
 for (const [mode, t] of Object.entries(THEMES)) {
-  await writeFile(new URL(`header-${mode}.svg`, OUT), header(t));
-  await writeFile(new URL(`stats-${mode}.svg`, OUT), stats(t));
+  for (const [name, draw] of [["header", header], ["stats", stats]]) {
+    const file = `${name}-${mode}.svg`;
+    const content = draw(t);
+    await writeFile(new URL(file, OUT), content);
+    hashes[file] = createHash("sha1").update(content).digest("hex").slice(0, 8);
+  }
 }
+
+// GitHub and browsers cache images by URL, so give each image a version that changes with its content.
+const readmeUrl = new URL("../README.md", import.meta.url);
+const readme = await readFile(readmeUrl, "utf8");
+await writeFile(
+  readmeUrl,
+  readme.replace(/assets\/([\w-]+\.svg)(\?v=\w+)?/g, (m, file) => (hashes[file] ? `assets/${file}?v=${hashes[file]}` : m))
+);
 
 console.log(JSON.stringify({ totalYear, totalAll, current, longest, owned: owned.length, projects: projects.length, activeProjects, privateAll }));

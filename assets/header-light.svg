@@ -11,8 +11,8 @@
 </style>
 
   <g class="fade">
-    <circle class="pulse" cx="661.25" cy="26" r="4" fill="#1a7f37"/>
-    <text class="mono" x="840" y="30" font-size="12" fill="#656d76" text-anchor="end">shipping 9 projects now</text>
+    <circle class="pulse" cx="654" cy="26" r="4" fill="#1a7f37"/>
+    <text class="mono" x="840" y="30" font-size="12" fill="#656d76" text-anchor="end">shipping 10 projects now</text>
   </g>
   <text class="fade" x="-2" y="78" font-size="46" font-weight="700" letter-spacing="-1.6" fill="#1f2328">Md Junayid Islam</text>
   <text class="fade" style="animation-delay:120ms" x="0" y="112" font-size="19" fill="#1f2328">Software Engineer<tspan fill="#656d76">  ·  Dhaka, Bangladesh</tspan></text>

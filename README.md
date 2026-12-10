@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Md Junayid Islam, Software Engineer, Dhaka, Bangladesh" src="assets/header-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=17d688d5">
+  <img alt="Md Junayid Islam, Software Engineer, Dhaka, Bangladesh" src="assets/header-light.svg?v=cdc176d6" width="100%">
 </picture>
 
 <br>
@@ -10,8 +10,8 @@ I work across the stack: product interfaces in React and Next.js, APIs and data 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=c0f7a4d5">
+  <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg?v=92aec4c3" width="100%">
 </picture>
 
 <!--
