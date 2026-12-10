@@ -143,8 +143,6 @@ if (langs.length > 8) {
   langs = [...langs.slice(0, 7), { name: "Other", color: "#6e7681", pct: sum(rest.map((l) => l.pct)) }];
 }
 
-const last30 = pastDays.slice(-30);
-const total30 = sum(last30.map((d) => d.contributionCount));
 
 // ---------- drawing ----------
 // Transparent backgrounds, hairlines, one accent colour. No gradients.
@@ -235,27 +233,6 @@ function stats(t) {
   let y = 30 + 2 * rowH;
   body += rule(t, y);
 
-  // --- last 30 days
-  y += 50;
-  body += label(t, 0, y, "LAST 30 DAYS") + label(t, W, y, `${fmt(total30)} CONTRIBUTIONS`, "end") + rule(t, y + 14);
-  const chartTop = y + 40, chartH = 96, base_ = chartTop + chartH;
-  const max = Math.max(1, ...last30.map((d) => d.contributionCount));
-  const slot = W / last30.length, bw = slot - 8;
-  last30.forEach((d, i) => {
-    const x = i * slot + 4;
-    const v = d.contributionCount;
-    const h = v ? Math.max(3, (chartH * v) / max) : 2;
-    body += `<rect class="${v ? "grow" : ""}" style="animation-delay:${i * 18}ms" x="${x.toFixed(1)}" y="${(base_ - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${v ? t.accent : t.track}"/>`;
-    if (v === max) body += `<text class="mono num fade" x="${(x + bw / 2).toFixed(1)}" y="${(base_ - h - 8).toFixed(1)}" font-size="11" fill="${t.text}" text-anchor="middle">${fmt(v)}</text>`;
-  });
-  [0, 7, 14, 21, last30.length - 1].forEach((i, k, arr) => {
-    if (!last30[i]) return;
-    const anchor = k === 0 ? "start" : k === arr.length - 1 ? "end" : "middle";
-    const x = k === 0 ? 4 : k === arr.length - 1 ? W - 4 : i * slot + slot / 2;
-    body += label(t, x, base_ + 22, shortDate(last30[i].date).toUpperCase(), anchor);
-  });
-  y = base_ + 22;
-
   // --- languages
   y += 50;
   body += label(t, 0, y, "LANGUAGES") + label(t, W, y, `ACROSS ${projects.length} PROJECTS`, "end") + rule(t, y + 14);
@@ -284,4 +261,4 @@ for (const [mode, t] of Object.entries(THEMES)) {
   await writeFile(new URL(`stats-${mode}.svg`, OUT), stats(t));
 }
 
-console.log(JSON.stringify({ totalYear, totalAll, current, longest, owned: owned.length, projects: projects.length, activeProjects, privateAll, total30 }));
+console.log(JSON.stringify({ totalYear, totalAll, current, longest, owned: owned.length, projects: projects.length, activeProjects, privateAll }));

@@ -11,7 +11,7 @@ I work across the stack: product interfaces in React and Next.js, APIs and data 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="Contributions, streaks, repositories, last 30 days of activity and languages" src="assets/stats-light.svg" width="100%">
+  <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg" width="100%">
 </picture>
 
 <!--
