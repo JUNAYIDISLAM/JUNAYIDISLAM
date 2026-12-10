@@ -10,6 +10,12 @@
   <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg?v=92aec4c3" width="100%">
 </picture>
 
+### Tech I work with
+
+<p>
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,tailwind,postgres,prisma,vite,python,java,php,html,css,git,vscode&perline=16" alt="TypeScript, JavaScript, React, Next.js, Node.js, Tailwind CSS, PostgreSQL, Prisma, Vite, Python, Java, PHP, HTML, CSS, Git, VS Code">
+</p>
+
 <!--
 To add contact links, put your own links in and remove these comment markers:
 
