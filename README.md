@@ -5,10 +5,6 @@
 
 <br>
 
-I work across the stack: product interfaces in React and Next.js, APIs and data in Node.js and PostgreSQL. Most of my work lives in private client and team repositories. The numbers below include it without naming it.
-
-<br>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=c0f7a4d5">
   <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg?v=92aec4c3" width="100%">
