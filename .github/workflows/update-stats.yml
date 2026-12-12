@@ -2,7 +2,7 @@ name: Update profile stats
 
 on:
   schedule:
-    - cron: "0 18 * * *" # every day at midnight in Dhaka
+    - cron: "0 18 * * *"
   workflow_dispatch:
 
 permissions:

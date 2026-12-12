@@ -1,9 +1,3 @@
-// Builds the SVG cards shown on the profile README.
-// Private repositories are counted, but their names and owners are never written out.
-//
-// Usage: STATS_TOKEN=<token> node scripts/generate.mjs
-// The token needs the `repo` and `read:user` scopes so private work is counted.
-
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
@@ -24,15 +18,12 @@ async function gql(query, variables = {}) {
     body: JSON.stringify({ query, variables }),
   });
   const json = await res.json();
-  // Run logs of a public repo are public, so never print GitHub's error details (they can name repos).
   if (!res.ok || json.errors) {
     console.error(`GitHub API request failed (HTTP ${res.status}).`);
     process.exit(1);
   }
   return json.data;
 }
-
-// ---------- data ----------
 
 const base = (
   await gql(`query {
@@ -93,7 +84,6 @@ async function allRepos(field, args) {
   return out;
 }
 
-// Every repo the user owns or is a collaborator on, plus any others GitHub says they contributed to.
 const accessible = await allRepos(
   "repositories",
   "affiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]"
@@ -103,7 +93,6 @@ const contributed = await allRepos(
   "includeUserRepositories: false, contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, PULL_REQUEST_REVIEW, REPOSITORY]"
 );
 const isMine = (r) => r.nameWithOwner.split("/")[0].toLowerCase() === base.login.toLowerCase();
-// Count every repo the user owns, the same way GitHub's Repositories tab does.
 const owned = accessible.filter(isMine);
 const others = [...accessible, ...contributed].filter((r) => !isMine(r));
 
@@ -111,8 +100,6 @@ const seen = new Set();
 const projects = [...owned, ...others].filter((r) => !seen.has(r.nameWithOwner) && seen.add(r.nameWithOwner));
 const commitsIn = (r) => r.defaultBranchRef?.target?.mine?.totalCount ?? 0;
 const recentIn = (r) => r.defaultBranchRef?.target?.recent?.totalCount ?? 0;
-
-// ---------- numbers ----------
 
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const totalAll = sum(years.map((y) => yearly[y].contributionCalendar.totalContributions));
@@ -129,7 +116,7 @@ for (const d of pastDays) {
 let current = 0;
 for (let i = pastDays.length - 1; i >= 0; i--) {
   if (pastDays[i].contributionCount > 0) current++;
-  else if (i === pastDays.length - 1) continue; // today may not have activity yet
+  else if (i === pastDays.length - 1) continue;
   else break;
 }
 const activeDays = pastDays.filter((d) => d.date.startsWith(String(thisYear)) && d.contributionCount > 0).length;
@@ -153,20 +140,16 @@ if (langs.length > 8) {
   langs = [...langs.slice(0, 7), { name: "Other", color: "#6e7681", pct: sum(rest.map((l) => l.pct)) }];
 }
 
-
-// ---------- drawing ----------
-// Transparent backgrounds, hairlines, one accent colour. No gradients.
-
 const THEMES = {
   dark: {
-    text: "#f0f6fc", muted: "#9198a1", line: "#30363d", track: "#262c36", accent: "#3fb950",
-    card: "#151b23", cardLine: "#2b323c", tint: 0.16,
+    text: "#f0f6fc", muted: "#9198a1", track: "#2a313b", accent: "#3fb950",
+    canvas: "#11161d", canvasLine: "#21272f", card: "#181e26", cardLine: "#283039", shadow: 0, tint: 0.16,
     hero: "#196c2e", heroLine: "#238636",
     hues: { green: "#3fb950", orange: "#f0883e", blue: "#58a6ff", indigo: "#8b8ffa", teal: "#2fbcb0" },
   },
   light: {
-    text: "#1f2328", muted: "#59636e", line: "#d1d9e0", track: "#e3e8ee", accent: "#1a7f37",
-    card: "#f6f8fa", cardLine: "#d1d9e0", tint: 0.12,
+    text: "#1f2328", muted: "#59636e", track: "#eaeef2", accent: "#1a7f37",
+    canvas: "#fafbfc", canvasLine: "#eceff3", card: "#ffffff", cardLine: "#e3e7ec", shadow: 0.05, tint: 0.1,
     hero: "#1a7f37", heroLine: "#1a7f37",
     hues: { green: "#1a7f37", orange: "#bc4c00", blue: "#0969da", indigo: "#4f55d1", teal: "#0f7d74" },
   },
@@ -195,8 +178,6 @@ ${body}
 </svg>`;
 }
 
-const rule = (t, y, x1 = 0, x2 = 840) => `<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${t.line}"/>`;
-
 function header(t) {
   const W = 840, H = 124;
   const status = `shipping ${activeProjects} projects now`;
@@ -210,15 +191,14 @@ function header(t) {
   `);
 }
 
-const heading = (t, y, title, right = "") =>
+const heading = (t, y, w, title, right = "") =>
   `<text x="0" y="${y}" font-size="15" font-weight="600" fill="${t.text}">${esc(title)}</text>` +
-  (right ? `<text x="840" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${esc(right)}</text>` : "");
+  (right ? `<text x="${w}" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${esc(right)}</text>` : "");
 
 const card = (t, x, y, w, h) =>
-  `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="12" fill="${t.card}" stroke="${t.cardLine}"/>`;
+  `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="12" fill="${t.card}" stroke="${t.cardLine}"${t.shadow ? ` filter="url(#lift)"` : ""}/>`;
 
-// Icons: GitHub Octicons (24px set), https://github.com/primer/octicons
-// MIT License, Copyright (c) GitHub Inc.
+// Octicons, MIT License, Copyright (c) GitHub Inc.
 const ICON_PATHS = {
   commit: `<path d="M16.944 11h4.306a.75.75 0 0 1 0 1.5h-4.306a5.001 5.001 0 0 1-9.888 0H2.75a.75.75 0 0 1 0-1.5h4.306a5.001 5.001 0 0 1 9.888 0Zm-1.444.75a3.5 3.5 0 1 0-7 0 3.5 3.5 0 0 0 7 0Z"/>`,
   flame: `<path d="M14.265 1.627c0 3.545 1.869 5.327 3.479 7.021 1.54 1.62 3.006 3.163 3.006 6.102 0 4.812-3.753 8.25-8.565 8.25-4.813 0-8.935-3.421-8.935-8.25 0-2.039.962-4.011 2.509-4.899.305-.175.672.007.803.334C7.563 12.684 8.797 12.64 9.437 12c.388-.387.47-1.116-.004-2.062-2.405-4.812 1.863-8.279 4.2-8.854.336-.082.615.198.632.543ZM12.185 21.5c4.059 0 7.065-2.84 7.065-6.75 0-2.337-1.093-3.489-2.678-5.158l-.021-.023c-1.44-1.517-3.139-3.351-3.649-6.557a6.148 6.148 0 0 0-1.911 1.76c-.787 1.144-1.147 2.633-.216 4.495.603 1.205.777 2.74-.277 3.794-.657.657-1.762 1.1-2.956.586-.752-.324-1.353-.955-1.838-1.79-.567.706-.954 1.74-.954 2.893 0 3.847 3.288 6.75 7.435 6.75Z"/>`,
@@ -232,13 +212,11 @@ const ICONS = Object.fromEntries(
   Object.entries(ICON_PATHS).map(([k, paths]) => [k, (c) => `<g transform="scale(.75)" fill="${c}">${paths}</g>`])
 );
 
-// Tinted square with an icon, followed by the card's label.
 const chipLabel = (t, x, y, hue, icon, text) =>
   `<rect x="${x}" y="${y}" width="36" height="36" rx="9" fill="${hue}" fill-opacity="${t.tint}"/>
    <g transform="translate(${x + 9} ${y + 9})">${ICONS[icon](hue)}</g>
    <text x="${x + 48}" y="${y + 22.5}" font-size="13.5" font-weight="500" fill="${t.muted}">${esc(text)}</text>`;
 
-// A thin bar split into parts: [{ v, dim }], out of `total`, in the card's colour.
 function meter(t, x, y, w, hue, parts, total, delay) {
   let out = `<rect x="${x}" y="${y}" width="${w}" height="5" rx="2.5" fill="${t.track}"/>`;
   let cx = x;
@@ -250,22 +228,20 @@ function meter(t, x, y, w, hue, parts, total, delay) {
   return out;
 }
 
-// One caption line under a meter. Two-part captions get a colour key that matches the bar.
 function caption(t, x, y, hue, left, right) {
   const dot = (o) => `<tspan font-size="10" fill="${hue}" fill-opacity="${o}" dy="-1">●</tspan><tspan dy="1"> </tspan>`;
   if (!right) return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}">${esc(left)}</text>`;
-  return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}" xml:space="preserve">${dot(1)}${esc(left)}   ${dot(0.38)}${esc(right)}</text>`;
+  return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}" xml:space="preserve">${dot(1)}${esc(left)}  ${dot(0.38)}${esc(right)}</text>`;
 }
 
 function stats(t) {
-  const W = 840, gap = 12, colW = (W - 3 * gap) / 4, pad = 22;
+  const P = 20, W = 840 - 2 * P, gap = 12, colW = (W - 3 * gap) / 4, pad = 20;
   const colX = (i) => i * (colW + gap);
   const todayCount = pastDays.at(-1)?.date === todayKey ? pastDays.at(-1).contributionCount : 0;
   const { green, orange, blue, indigo, teal } = t.hues;
   const updated = now.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "Asia/Dhaka" });
-  let body = heading(t, 18, "At a glance", `Updated ${updated}`);
+  let body = heading(t, 18, W, "At a glance", `Updated ${updated}`);
 
-  // Row 1: the headline card spans two columns, then one card per streak.
   const r1 = 38, h1 = 176;
   body += `<g class="fade">
     <rect x="0.5" y="${r1 + 0.5}" width="${colW * 2 + gap - 1}" height="${h1 - 1}" rx="12" fill="${t.hero}" stroke="${t.heroLine}"/>
@@ -291,7 +267,6 @@ function stats(t) {
   body += streakCard(3, orange, "trophy", "Longest streak", longest, (x, y) =>
     `<text x="${x}" y="${y}" font-size="13.5" fill="${t.muted}">${current >= longest && current > 0 ? "Happening now" : longestEnd ? `Ended ${shortDate(longestEnd)}` : ""}</text>`, 160);
 
-  // Row 2: supporting numbers, each with a bar that shows its split.
   const r2 = r1 + h1 + gap, h2 = 162, bw = colW - 2 * pad;
   const team = projects.length - owned.length;
   const share = totalAll ? Math.round((privateAll / totalAll) * 100) : 0;
@@ -316,9 +291,8 @@ function stats(t) {
     </g>`;
   });
 
-  // Languages, in a card of its own.
   const ly = r2 + h2 + 46;
-  body += heading(t, ly, "Languages", `Across ${projects.length} projects`);
+  body += heading(t, ly, W, "Languages", `Across ${projects.length} projects`);
   const lc = ly + 20, lh = 92;
   body += card(t, 0, lc, W, lh);
   const shown = langs.filter((l) => l.pct >= 0.5 || l.name === "Other").slice(0, 6);
@@ -336,11 +310,13 @@ function stats(t) {
     body += `<circle cx="${lx + 4}" cy="${barY + 34}" r="4" fill="${l.color}"/>
       <text x="${lx + 14}" y="${barY + 38.5}" font-size="13" font-weight="500" fill="${t.text}">${esc(l.name)} <tspan font-weight="400" fill="${t.muted}">${pct}%</tspan></text>`;
   });
-  return svg(W, lc + lh + 1, body);
+  const H = lc + lh + 2 * P + 6;
+  return svg(840, H, `
+  <defs><filter id="lift" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#1f2328" flood-opacity="${t.shadow}"/></filter></defs>
+  <rect x=".5" y=".5" width="839" height="${H - 1}" rx="16" fill="${t.canvas}" stroke="${t.canvasLine}"/>
+  <g transform="translate(${P} ${P + 6})">${body}</g>`);
 }
 
-// Safety check: stop before writing anything if a private repo's name or a team owner's name
-// ended up in the output. A false alarm only skips one update; a leak would be public.
 const secretNames = new Set();
 for (const r of projects) {
   const [owner, name] = r.nameWithOwner.split("/");
@@ -357,7 +333,6 @@ function assertNoPrivateNames(text) {
   }
 }
 
-// Build everything first, check it all, and only then write, so a failed check leaves no partial files.
 const outputs = {};
 for (const [mode, t] of Object.entries(THEMES)) {
   outputs[`header-${mode}.svg`] = header(t);
@@ -366,7 +341,6 @@ for (const [mode, t] of Object.entries(THEMES)) {
 const hashes = Object.fromEntries(
   Object.entries(outputs).map(([file, content]) => [file, createHash("sha1").update(content).digest("hex").slice(0, 8)])
 );
-// GitHub and browsers cache images by URL, so give each image a version that changes with its content.
 const readmeUrl = new URL("../README.md", import.meta.url);
 const readme = (await readFile(readmeUrl, "utf8")).replace(/assets\/([\w-]+\.svg)(\?v=\w+)?/g, (m, file) =>
   hashes[file] ? `assets/${file}?v=${hashes[file]}` : m
