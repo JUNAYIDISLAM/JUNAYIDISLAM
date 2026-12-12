@@ -161,12 +161,14 @@ const THEMES = {
   dark: {
     text: "#f0f6fc", muted: "#9198a1", line: "#30363d", track: "#262c36", accent: "#3fb950",
     card: "#151b23", cardLine: "#2b323c", tint: 0.16,
-    hues: { green: "#3fb950", orange: "#f0883e", amber: "#e3b341", blue: "#4493f8", purple: "#ab7df8", cyan: "#39c5cf", pink: "#f778ba" },
+    hero: "#196c2e", heroLine: "#238636",
+    hues: { green: "#3fb950", orange: "#f0883e", blue: "#58a6ff", indigo: "#8b8ffa", teal: "#2fbcb0" },
   },
   light: {
     text: "#1f2328", muted: "#59636e", line: "#d1d9e0", track: "#e3e8ee", accent: "#1a7f37",
     card: "#f6f8fa", cardLine: "#d1d9e0", tint: 0.12,
-    hues: { green: "#1a7f37", orange: "#bc4c00", amber: "#9a6700", blue: "#0969da", purple: "#8250df", cyan: "#1b7c83", pink: "#bf3989" },
+    hero: "#1a7f37", heroLine: "#1a7f37",
+    hues: { green: "#1a7f37", orange: "#bc4c00", blue: "#0969da", indigo: "#4f55d1", teal: "#0f7d74" },
   },
 };
 const SANS = `Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
@@ -256,19 +258,20 @@ function caption(t, x, y, hue, left, right) {
 function stats(t) {
   const W = 840, gap = 12, colW = (W - 3 * gap) / 4, pad = 22;
   const colX = (i) => i * (colW + gap);
-  const strong = (s) => `<tspan fill="${t.text}" font-weight="600">${s}</tspan>`;
   const todayCount = pastDays.at(-1)?.date === todayKey ? pastDays.at(-1).contributionCount : 0;
-  const { green, orange, amber, blue, purple, cyan, pink } = t.hues;
+  const { green, orange, blue, indigo, teal } = t.hues;
   const updated = now.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "Asia/Dhaka" });
   let body = heading(t, 18, "At a glance", `Updated ${updated}`);
 
   // Row 1: the headline card spans two columns, then one card per streak.
   const r1 = 38, h1 = 176;
   body += `<g class="fade">
-    ${card(t, 0, r1, colW * 2 + gap, h1)}
-    ${chipLabel(t, pad, r1 + pad, green, "grid", `Contributions in ${thisYear}`)}
-    <text class="num" x="${pad - 3}" y="${r1 + 124}" font-size="66" font-weight="700" letter-spacing="-2.8" fill="${t.text}">${fmt(totalYear)}</text>
-    <text x="${pad}" y="${r1 + 154}" font-size="13.5" fill="${t.muted}">${strong(activeDays)} active days<tspan fill="${t.cardLine}">   |   </tspan>${strong(fmt(totalAll))} all time, since ${sinceLabel}</text>
+    <rect x="0.5" y="${r1 + 0.5}" width="${colW * 2 + gap - 1}" height="${h1 - 1}" rx="12" fill="${t.hero}" stroke="${t.heroLine}"/>
+    <rect x="${pad}" y="${r1 + pad}" width="30" height="30" rx="8" fill="#ffffff" fill-opacity=".16"/>
+    <g transform="translate(${pad + 7} ${r1 + pad + 7})">${ICONS.grid("#ffffff")}</g>
+    <text x="${pad + 42}" y="${r1 + pad + 19.5}" font-size="13.5" font-weight="500" fill="#ffffff" fill-opacity=".85">Contributions in ${thisYear}</text>
+    <text class="num" x="${pad - 3}" y="${r1 + 124}" font-size="66" font-weight="700" letter-spacing="-2.8" fill="#ffffff">${fmt(totalYear)}</text>
+    <text x="${pad}" y="${r1 + 154}" font-size="13.5" fill="#ffffff" fill-opacity=".78"><tspan font-weight="600" fill-opacity="1">${activeDays}</tspan> active days<tspan fill-opacity=".4">   |   </tspan><tspan font-weight="600" fill-opacity="1">${fmt(totalAll)}</tspan> all time, since ${sinceLabel}</text>
   </g>`;
   const streakCard = (i, hue, icon, label, n, note, delay) => {
     const x = colX(i);
@@ -283,7 +286,7 @@ function stats(t) {
     todayCount > 0
       ? `<circle class="pulse" cx="${x + 4}" cy="${y - 4.5}" r="4" fill="${green}"/><text x="${x + 15}" y="${y}" font-size="13.5" font-weight="500" fill="${green}">Active today</text>`
       : `<text x="${x}" y="${y}" font-size="13.5" fill="${t.muted}">No commits yet today</text>`, 100);
-  body += streakCard(3, amber, "trophy", "Longest streak", longest, (x, y) =>
+  body += streakCard(3, orange, "trophy", "Longest streak", longest, (x, y) =>
     `<text x="${x}" y="${y}" font-size="13.5" fill="${t.muted}">${current >= longest && current > 0 ? "Happening now" : longestEnd ? `Ended ${shortDate(longestEnd)}` : ""}</text>`, 160);
 
   // Row 2: supporting numbers, each with a bar that shows its split.
@@ -293,11 +296,11 @@ function stats(t) {
   const cells = [
     { hue: blue, icon: "repo", l: "Repositories", v: fmt(owned.length), parts: [{ v: ownedPublic }, { v: ownedPrivate, dim: 1 }], total: owned.length,
       cap: [`${ownedPublic} public`, `${ownedPrivate} private`] },
-    { hue: purple, icon: "layers", l: "Projects", v: fmt(projects.length), parts: [{ v: owned.length }, { v: team, dim: 1 }], total: projects.length,
+    { hue: indigo, icon: "layers", l: "Projects", v: fmt(projects.length), parts: [{ v: owned.length }, { v: team, dim: 1 }], total: projects.length,
       cap: [`${owned.length} mine`, `${team} with teams`] },
-    { hue: cyan, icon: "pulse", l: "Active, 30 days", v: fmt(activeProjects), of: projects.length, parts: [{ v: activeProjects }], total: projects.length,
+    { hue: teal, icon: "pulse", l: "Active, 30 days", v: fmt(activeProjects), of: projects.length, parts: [{ v: activeProjects }], total: projects.length,
       cap: ["projects with my commits"] },
-    { hue: pink, icon: "lock", l: "Private work", v: fmt(privateAll), parts: [{ v: privateAll }], total: totalAll,
+    { hue: green, icon: "lock", l: "Private work", v: fmt(privateAll), parts: [{ v: privateAll }], total: totalAll,
       cap: [`${share}% of all contributions`] },
   ];
   cells.forEach((c, i) => {
@@ -324,12 +327,12 @@ function stats(t) {
     body += `<rect class="fade" style="animation-delay:${i * 60}ms" x="${x.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="8" rx="2" fill="${l.color}"/>`;
     x += w + lgap;
   });
-  let lx = pad;
-  shown.forEach((l) => {
+  const slot = barW / 6;
+  shown.forEach((l, i) => {
+    const lx = pad + i * slot;
     const pct = l.pct < 1 ? l.pct.toFixed(1) : Math.round(l.pct);
     body += `<circle cx="${lx + 4}" cy="${barY + 34}" r="4" fill="${l.color}"/>
       <text x="${lx + 14}" y="${barY + 38.5}" font-size="13" font-weight="500" fill="${t.text}">${esc(l.name)} <tspan font-weight="400" fill="${t.muted}">${pct}%</tspan></text>`;
-    lx += `${l.name} ${pct}%`.length * 7.6 + 38;
   });
   return svg(W, lc + lh + 1, body);
 }

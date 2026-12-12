@@ -10,13 +10,13 @@
   @keyframes pulse { 50% { opacity: .35; } }
 </style>
 <text x="0" y="18" font-size="15" font-weight="600" fill="#f0f6fc">At a glance</text><text x="840" y="18" font-size="12.5" fill="#9198a1" text-anchor="end">Updated Dec 13</text><g class="fade">
-    <rect x="0.5" y="38.5" width="413" height="175" rx="12" fill="#151b23" stroke="#2b323c"/>
-    <rect x="22" y="60" width="30" height="30" rx="8" fill="#3fb950" fill-opacity="0.16"/>
-   <g transform="translate(29 67)"><rect x="2" y="2" width="5" height="5" rx="1.2" fill="#3fb950" opacity=".45"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="#3fb950"/>
-    <rect x="2" y="9" width="5" height="5" rx="1.2" fill="#3fb950"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="#3fb950" opacity=".7"/></g>
-   <text x="64" y="79.5" font-size="13.5" font-weight="500" fill="#9198a1">Contributions in 2026</text>
-    <text class="num" x="19" y="162" font-size="66" font-weight="700" letter-spacing="-2.8" fill="#f0f6fc">2,147</text>
-    <text x="22" y="192" font-size="13.5" fill="#9198a1"><tspan fill="#f0f6fc" font-weight="600">67</tspan> active days<tspan fill="#2b323c">   |   </tspan><tspan fill="#f0f6fc" font-weight="600">2,148</tspan> all time, since Mar 2025</text>
+    <rect x="0.5" y="38.5" width="413" height="175" rx="12" fill="#196c2e" stroke="#238636"/>
+    <rect x="22" y="60" width="30" height="30" rx="8" fill="#ffffff" fill-opacity=".16"/>
+    <g transform="translate(29 67)"><rect x="2" y="2" width="5" height="5" rx="1.2" fill="#ffffff" opacity=".45"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="#ffffff"/>
+    <rect x="2" y="9" width="5" height="5" rx="1.2" fill="#ffffff"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="#ffffff" opacity=".7"/></g>
+    <text x="64" y="79.5" font-size="13.5" font-weight="500" fill="#ffffff" fill-opacity=".85">Contributions in 2026</text>
+    <text class="num" x="19" y="162" font-size="66" font-weight="700" letter-spacing="-2.8" fill="#ffffff">2,147</text>
+    <text x="22" y="192" font-size="13.5" fill="#ffffff" fill-opacity=".78"><tspan font-weight="600" fill-opacity="1">67</tspan> active days<tspan fill-opacity=".4">   |   </tspan><tspan font-weight="600" fill-opacity="1">2,148</tspan> all time, since Mar 2025</text>
   </g><g class="fade" style="animation-delay:100ms">
       <rect x="426.5" y="38.5" width="200" height="175" rx="12" fill="#151b23" stroke="#2b323c"/>
       <rect x="448" y="60" width="30" height="30" rx="8" fill="#f0883e" fill-opacity="0.16"/>
@@ -26,48 +26,48 @@
       <circle class="pulse" cx="452" cy="187.5" r="4" fill="#3fb950"/><text x="463" y="192" font-size="13.5" font-weight="500" fill="#3fb950">Active today</text>
     </g><g class="fade" style="animation-delay:160ms">
       <rect x="639.5" y="38.5" width="200" height="175" rx="12" fill="#151b23" stroke="#2b323c"/>
-      <rect x="661" y="60" width="30" height="30" rx="8" fill="#e3b341" fill-opacity="0.16"/>
-   <g transform="translate(668 67)"><path d="M5 2.5h6V6a3 3 0 0 1-6 0V2.5zM5 3.5H3.2A2 2 0 0 0 5 6.6M11 3.5h1.8A2 2 0 0 1 11 6.6M8 9v3.2M5.5 13.5h5" fill="none" stroke="#e3b341" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <rect x="661" y="60" width="30" height="30" rx="8" fill="#f0883e" fill-opacity="0.16"/>
+   <g transform="translate(668 67)"><path d="M5 2.5h6V6a3 3 0 0 1-6 0V2.5zM5 3.5H3.2A2 2 0 0 0 5 6.6M11 3.5h1.8A2 2 0 0 1 11 6.6M8 9v3.2M5.5 13.5h5" fill="none" stroke="#f0883e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
    <text x="703" y="79.5" font-size="13.5" font-weight="500" fill="#9198a1">Longest streak</text>
       <text class="num" x="659" y="156" font-size="46" font-weight="700" letter-spacing="-1.8" fill="#f0f6fc">9<tspan font-size="17" font-weight="500" letter-spacing="0" fill="#9198a1"> days</tspan></text>
       <text x="661" y="192" font-size="13.5" fill="#9198a1">Ended Dec 10</text>
     </g><g class="fade" style="animation-delay:220ms">
       <rect x="0.5" y="226.5" width="200" height="155" rx="12" fill="#151b23" stroke="#2b323c"/>
-      <rect x="22" y="248" width="30" height="30" rx="8" fill="#4493f8" fill-opacity="0.16"/>
-   <g transform="translate(29 255)"><path d="M3.5 12.2V3.8A1.3 1.3 0 0 1 4.8 2.5h7.7v9H4.8a1.3 1.3 0 0 0 0 2.6h7.7" fill="none" stroke="#4493f8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <rect x="22" y="248" width="30" height="30" rx="8" fill="#58a6ff" fill-opacity="0.16"/>
+   <g transform="translate(29 255)"><path d="M3.5 12.2V3.8A1.3 1.3 0 0 1 4.8 2.5h7.7v9H4.8a1.3 1.3 0 0 0 0 2.6h7.7" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
    <text x="64" y="267.5" font-size="13.5" font-weight="500" fill="#9198a1">Repositories</text>
       <text class="num" x="21" y="322" font-size="32" font-weight="700" letter-spacing="-1.2" fill="#f0f6fc">10</text>
-      <rect x="22" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:300ms" x="22.0" y="336" width="76.5" height="5" rx="2.5" fill="#4493f8" /><rect class="growx" style="animation-delay:420ms" x="100.5" y="336" width="78.5" height="5" rx="2.5" fill="#4493f8" opacity=".38"/>
-      <text x="22" y="362" font-size="12.5" fill="#9198a1" xml:space="preserve"><tspan font-size="10" fill="#4493f8" fill-opacity="1" dy="-1">●</tspan><tspan dy="1"> </tspan>5 public   <tspan font-size="10" fill="#4493f8" fill-opacity="0.38" dy="-1">●</tspan><tspan dy="1"> </tspan>5 private</text>
+      <rect x="22" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:300ms" x="22.0" y="336" width="76.5" height="5" rx="2.5" fill="#58a6ff" /><rect class="growx" style="animation-delay:420ms" x="100.5" y="336" width="78.5" height="5" rx="2.5" fill="#58a6ff" opacity=".38"/>
+      <text x="22" y="362" font-size="12.5" fill="#9198a1" xml:space="preserve"><tspan font-size="10" fill="#58a6ff" fill-opacity="1" dy="-1">●</tspan><tspan dy="1"> </tspan>5 public   <tspan font-size="10" fill="#58a6ff" fill-opacity="0.38" dy="-1">●</tspan><tspan dy="1"> </tspan>5 private</text>
     </g><g class="fade" style="animation-delay:290ms">
       <rect x="213.5" y="226.5" width="200" height="155" rx="12" fill="#151b23" stroke="#2b323c"/>
-      <rect x="235" y="248" width="30" height="30" rx="8" fill="#ab7df8" fill-opacity="0.16"/>
-   <g transform="translate(242 255)"><path d="M8 2 14 5.2 8 8.4 2 5.2Z M2 8.4l6 3.2 6-3.2M2 11.4l6 3.2 6-3.2" fill="none" stroke="#ab7df8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <rect x="235" y="248" width="30" height="30" rx="8" fill="#8b8ffa" fill-opacity="0.16"/>
+   <g transform="translate(242 255)"><path d="M8 2 14 5.2 8 8.4 2 5.2Z M2 8.4l6 3.2 6-3.2M2 11.4l6 3.2 6-3.2" fill="none" stroke="#8b8ffa" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
    <text x="277" y="267.5" font-size="13.5" font-weight="500" fill="#9198a1">Projects</text>
       <text class="num" x="234" y="322" font-size="32" font-weight="700" letter-spacing="-1.2" fill="#f0f6fc">24</text>
-      <rect x="235" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:370ms" x="235.0" y="336" width="63.4" height="5" rx="2.5" fill="#ab7df8" /><rect class="growx" style="animation-delay:490ms" x="300.4" y="336" width="91.6" height="5" rx="2.5" fill="#ab7df8" opacity=".38"/>
-      <text x="235" y="362" font-size="12.5" fill="#9198a1" xml:space="preserve"><tspan font-size="10" fill="#ab7df8" fill-opacity="1" dy="-1">●</tspan><tspan dy="1"> </tspan>10 mine   <tspan font-size="10" fill="#ab7df8" fill-opacity="0.38" dy="-1">●</tspan><tspan dy="1"> </tspan>14 with teams</text>
+      <rect x="235" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:370ms" x="235.0" y="336" width="63.4" height="5" rx="2.5" fill="#8b8ffa" /><rect class="growx" style="animation-delay:490ms" x="300.4" y="336" width="91.6" height="5" rx="2.5" fill="#8b8ffa" opacity=".38"/>
+      <text x="235" y="362" font-size="12.5" fill="#9198a1" xml:space="preserve"><tspan font-size="10" fill="#8b8ffa" fill-opacity="1" dy="-1">●</tspan><tspan dy="1"> </tspan>10 mine   <tspan font-size="10" fill="#8b8ffa" fill-opacity="0.38" dy="-1">●</tspan><tspan dy="1"> </tspan>14 with teams</text>
     </g><g class="fade" style="animation-delay:360ms">
       <rect x="426.5" y="226.5" width="200" height="155" rx="12" fill="#151b23" stroke="#2b323c"/>
-      <rect x="448" y="248" width="30" height="30" rx="8" fill="#39c5cf" fill-opacity="0.16"/>
-   <g transform="translate(455 255)"><polyline points="1.5,8.5 4.5,8.5 6.5,4 9.5,12.5 11.5,8.5 14.5,8.5" fill="none" stroke="#39c5cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <rect x="448" y="248" width="30" height="30" rx="8" fill="#2fbcb0" fill-opacity="0.16"/>
+   <g transform="translate(455 255)"><polyline points="1.5,8.5 4.5,8.5 6.5,4 9.5,12.5 11.5,8.5 14.5,8.5" fill="none" stroke="#2fbcb0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
    <text x="490" y="267.5" font-size="13.5" font-weight="500" fill="#9198a1">Active, 30 days</text>
       <text class="num" x="447" y="322" font-size="32" font-weight="700" letter-spacing="-1.2" fill="#f0f6fc">11<tspan font-size="16" font-weight="500" letter-spacing="0" fill="#9198a1"> / 24</tspan></text>
-      <rect x="448" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:440ms" x="448.0" y="336" width="72.0" height="5" rx="2.5" fill="#39c5cf" />
+      <rect x="448" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:440ms" x="448.0" y="336" width="72.0" height="5" rx="2.5" fill="#2fbcb0" />
       <text x="448" y="362" font-size="12.5" fill="#9198a1">projects with my commits</text>
     </g><g class="fade" style="animation-delay:430ms">
       <rect x="639.5" y="226.5" width="200" height="155" rx="12" fill="#151b23" stroke="#2b323c"/>
-      <rect x="661" y="248" width="30" height="30" rx="8" fill="#f778ba" fill-opacity="0.16"/>
-   <g transform="translate(668 255)"><rect x="3.5" y="7" width="9" height="7" rx="1.6" fill="none" stroke="#f778ba" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="#f778ba" stroke-width="1.6"/></g>
+      <rect x="661" y="248" width="30" height="30" rx="8" fill="#3fb950" fill-opacity="0.16"/>
+   <g transform="translate(668 255)"><rect x="3.5" y="7" width="9" height="7" rx="1.6" fill="none" stroke="#3fb950" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="#3fb950" stroke-width="1.6"/></g>
    <text x="703" y="267.5" font-size="13.5" font-weight="500" fill="#9198a1">Private work</text>
       <text class="num" x="660" y="322" font-size="32" font-weight="700" letter-spacing="-1.2" fill="#f0f6fc">2,112</text>
-      <rect x="661" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:510ms" x="661.0" y="336" width="154.4" height="5" rx="2.5" fill="#f778ba" />
+      <rect x="661" y="336" width="157" height="5" rx="2.5" fill="#262c36"/><rect class="growx" style="animation-delay:510ms" x="661.0" y="336" width="154.4" height="5" rx="2.5" fill="#3fb950" />
       <text x="661" y="362" font-size="12.5" fill="#9198a1">98% of all contributions</text>
-    </g><text x="0" y="428" font-size="15" font-weight="600" fill="#f0f6fc">Languages</text><text x="840" y="428" font-size="12.5" fill="#9198a1" text-anchor="end">Across 24 projects</text><rect x="0.5" y="448.5" width="839" height="91" rx="12" fill="#151b23" stroke="#2b323c"/><rect class="fade" style="animation-delay:0ms" x="22.0" y="474" width="473.2" height="8" rx="2" fill="#3178c6"/><rect class="fade" style="animation-delay:60ms" x="498.2" y="474" width="172.6" height="8" rx="2" fill="#f1e05a"/><rect class="fade" style="animation-delay:120ms" x="673.8" y="474" width="105.6" height="8" rx="2" fill="#e34c26"/><rect class="fade" style="animation-delay:180ms" x="782.4" y="474" width="7.3" height="8" rx="2" fill="#00ADD8"/><rect class="fade" style="animation-delay:240ms" x="792.7" y="474" width="6.2" height="8" rx="2" fill="#663399"/><rect class="fade" style="animation-delay:300ms" x="801.9" y="474" width="5.9" height="8" rx="2" fill="#336790"/><rect class="fade" style="animation-delay:360ms" x="810.8" y="474" width="2.7" height="8" rx="2" fill="#3572A5"/><rect class="fade" style="animation-delay:420ms" x="816.5" y="474" width="2.0" height="8" rx="2" fill="#6e7681"/><circle cx="26" cy="508" r="4" fill="#3178c6"/>
-      <text x="36" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">TypeScript <tspan font-weight="400" fill="#9198a1">61%</tspan></text><circle cx="170.39999999999998" cy="508" r="4" fill="#f1e05a"/>
-      <text x="180.39999999999998" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">JavaScript <tspan font-weight="400" fill="#9198a1">22%</tspan></text><circle cx="314.79999999999995" cy="508" r="4" fill="#e34c26"/>
-      <text x="324.79999999999995" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">HTML <tspan font-weight="400" fill="#9198a1">14%</tspan></text><circle cx="413.59999999999997" cy="508" r="4" fill="#00ADD8"/>
-      <text x="423.59999999999997" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">Go <tspan font-weight="400" fill="#9198a1">0.9%</tspan></text><circle cx="504.79999999999995" cy="508" r="4" fill="#663399"/>
-      <text x="514.8" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">CSS <tspan font-weight="400" fill="#9198a1">0.8%</tspan></text><circle cx="603.5999999999999" cy="508" r="4" fill="#336790"/>
-      <text x="613.5999999999999" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">PLpgSQL <tspan font-weight="400" fill="#9198a1">0.8%</tspan></text>
+    </g><text x="0" y="428" font-size="15" font-weight="600" fill="#f0f6fc">Languages</text><text x="840" y="428" font-size="12.5" fill="#9198a1" text-anchor="end">Across 24 projects</text><rect x="0.5" y="448.5" width="839" height="91" rx="12" fill="#151b23" stroke="#2b323c"/><rect class="fade" style="animation-delay:0ms" x="22.0" y="474" width="472.9" height="8" rx="2" fill="#3178c6"/><rect class="fade" style="animation-delay:60ms" x="497.9" y="474" width="172.8" height="8" rx="2" fill="#f1e05a"/><rect class="fade" style="animation-delay:120ms" x="673.7" y="474" width="105.6" height="8" rx="2" fill="#e34c26"/><rect class="fade" style="animation-delay:180ms" x="782.2" y="474" width="7.3" height="8" rx="2" fill="#00ADD8"/><rect class="fade" style="animation-delay:240ms" x="792.5" y="474" width="6.4" height="8" rx="2" fill="#663399"/><rect class="fade" style="animation-delay:300ms" x="801.9" y="474" width="5.9" height="8" rx="2" fill="#336790"/><rect class="fade" style="animation-delay:360ms" x="810.8" y="474" width="2.7" height="8" rx="2" fill="#3572A5"/><rect class="fade" style="animation-delay:420ms" x="816.5" y="474" width="2.0" height="8" rx="2" fill="#6e7681"/><circle cx="26" cy="508" r="4" fill="#3178c6"/>
+      <text x="36" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">TypeScript <tspan font-weight="400" fill="#9198a1">61%</tspan></text><circle cx="158.66666666666666" cy="508" r="4" fill="#f1e05a"/>
+      <text x="168.66666666666666" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">JavaScript <tspan font-weight="400" fill="#9198a1">22%</tspan></text><circle cx="291.3333333333333" cy="508" r="4" fill="#e34c26"/>
+      <text x="301.3333333333333" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">HTML <tspan font-weight="400" fill="#9198a1">14%</tspan></text><circle cx="424" cy="508" r="4" fill="#00ADD8"/>
+      <text x="434" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">Go <tspan font-weight="400" fill="#9198a1">0.9%</tspan></text><circle cx="556.6666666666666" cy="508" r="4" fill="#663399"/>
+      <text x="566.6666666666666" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">CSS <tspan font-weight="400" fill="#9198a1">0.8%</tspan></text><circle cx="689.3333333333333" cy="508" r="4" fill="#336790"/>
+      <text x="699.3333333333333" y="512.5" font-size="13" font-weight="500" fill="#f0f6fc">PLpgSQL <tspan font-weight="400" fill="#9198a1">0.8%</tspan></text>
 </svg>
