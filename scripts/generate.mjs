@@ -217,24 +217,26 @@ const heading = (t, y, title, right = "") =>
 const card = (t, x, y, w, h) =>
   `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="12" fill="${t.card}" stroke="${t.cardLine}"/>`;
 
-// Small 16×16 line icons, drawn in the card's colour.
-const ICONS = {
-  grid: (c) => `<rect x="2" y="2" width="5" height="5" rx="1.2" fill="${c}" opacity=".45"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="${c}"/>
-    <rect x="2" y="9" width="5" height="5" rx="1.2" fill="${c}"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="${c}" opacity=".7"/>`,
-  flame: (c) => `<path d="M8 14.5C5.2 14.5 3.5 12.4 3.5 10c0-2.9 2.6-4.4 2.9-7.5 2.2 1.3 3 3.5 2.8 5.1.8-.6 1.3-1.4 1.4-2.4 1.2 1.2 1.9 3 1.9 4.8 0 2.4-1.7 4.5-4.5 4.5z" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>`,
-  trophy: (c) => `<path d="M5 2.5h6V6a3 3 0 0 1-6 0V2.5zM5 3.5H3.2A2 2 0 0 0 5 6.6M11 3.5h1.8A2 2 0 0 1 11 6.6M8 9v3.2M5.5 13.5h5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  repo: (c) => `<path d="M3.5 12.2V3.8A1.3 1.3 0 0 1 4.8 2.5h7.7v9H4.8a1.3 1.3 0 0 0 0 2.6h7.7" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  layers: (c) => `<path d="M8 2 14 5.2 8 8.4 2 5.2Z M2 8.4l6 3.2 6-3.2M2 11.4l6 3.2 6-3.2" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  pulse: (c) => `<polyline points="1.5,8.5 4.5,8.5 6.5,4 9.5,12.5 11.5,8.5 14.5,8.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
-  lock: (c) => `<rect x="3.5" y="7" width="9" height="7" rx="1.6" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="${c}" stroke-width="1.6"/>`,
-  code: (c) => `<path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+// Icons: GitHub Octicons (24px set), https://github.com/primer/octicons
+// MIT License, Copyright (c) GitHub Inc.
+const ICON_PATHS = {
+  commit: `<path d="M16.944 11h4.306a.75.75 0 0 1 0 1.5h-4.306a5.001 5.001 0 0 1-9.888 0H2.75a.75.75 0 0 1 0-1.5h4.306a5.001 5.001 0 0 1 9.888 0Zm-1.444.75a3.5 3.5 0 1 0-7 0 3.5 3.5 0 0 0 7 0Z"/>`,
+  flame: `<path d="M14.265 1.627c0 3.545 1.869 5.327 3.479 7.021 1.54 1.62 3.006 3.163 3.006 6.102 0 4.812-3.753 8.25-8.565 8.25-4.813 0-8.935-3.421-8.935-8.25 0-2.039.962-4.011 2.509-4.899.305-.175.672.007.803.334C7.563 12.684 8.797 12.64 9.437 12c.388-.387.47-1.116-.004-2.062-2.405-4.812 1.863-8.279 4.2-8.854.336-.082.615.198.632.543ZM12.185 21.5c4.059 0 7.065-2.84 7.065-6.75 0-2.337-1.093-3.489-2.678-5.158l-.021-.023c-1.44-1.517-3.139-3.351-3.649-6.557a6.148 6.148 0 0 0-1.911 1.76c-.787 1.144-1.147 2.633-.216 4.495.603 1.205.777 2.74-.277 3.794-.657.657-1.762 1.1-2.956.586-.752-.324-1.353-.955-1.838-1.79-.567.706-.954 1.74-.954 2.893 0 3.847 3.288 6.75 7.435 6.75Z"/>`,
+  trophy: `<path d="M5.09 10.121A5.251 5.251 0 0 1 1 5V3.75C1 2.784 1.784 2 2.75 2h2.364c.236-.586.81-1 1.48-1h10.812c.67 0 1.244.414 1.48 1h2.489c.966 0 1.75.784 1.75 1.75V5a5.252 5.252 0 0 1-4.219 5.149 7.01 7.01 0 0 1-4.644 5.478l.231 3.003a.5.5 0 0 0 .034.031c.079.065.303.203.836.282.838.124 1.637.81 1.637 1.807v.75h2.25a.75.75 0 0 1 0 1.5H4.75a.75.75 0 0 1 0-1.5H7v-.75c0-.996.8-1.683 1.637-1.807.533-.08.757-.217.836-.282a.5.5 0 0 0 .034-.031l.231-3.003A7.012 7.012 0 0 1 5.09 10.12ZM6.5 2.594V9a5.5 5.5 0 1 0 11 0V2.594a.094.094 0 0 0-.094-.094H6.594a.094.094 0 0 0-.094.094Zm4.717 13.363-.215 2.793-.001.021-.003.043a1.212 1.212 0 0 1-.022.147c-.05.237-.194.567-.553.86-.348.286-.853.5-1.566.605a.478.478 0 0 0-.274.136.264.264 0 0 0-.083.188v.75h7v-.75a.264.264 0 0 0-.083-.188.478.478 0 0 0-.274-.136c-.713-.105-1.218-.32-1.567-.604-.358-.294-.502-.624-.552-.86a1.22 1.22 0 0 1-.025-.19l-.001-.022-.215-2.793a7.069 7.069 0 0 1-1.566 0ZM19 8.578A3.751 3.751 0 0 0 21.625 5V3.75a.25.25 0 0 0-.25-.25H19ZM5 3.5H2.75a.25.25 0 0 0-.25.25V5A3.752 3.752 0 0 0 5 8.537Z"/>`,
+  repo: `<path d="M3 2.75A2.75 2.75 0 0 1 5.75 0h14.5a.75.75 0 0 1 .75.75v20.5a.75.75 0 0 1-.75.75h-6a.75.75 0 0 1 0-1.5h5.25v-4H6A1.5 1.5 0 0 0 4.5 18v.75c0 .716.43 1.334 1.05 1.605a.75.75 0 0 1-.6 1.374A3.251 3.251 0 0 1 3 18.75ZM19.5 1.5H5.75c-.69 0-1.25.56-1.25 1.25v12.651A2.989 2.989 0 0 1 6 15h13.5Z"/><path d="M7 18.25a.25.25 0 0 1 .25-.25h5a.25.25 0 0 1 .25.25v5.01a.25.25 0 0 1-.397.201l-2.206-1.604a.25.25 0 0 0-.294 0L7.397 23.46a.25.25 0 0 1-.397-.2v-5.01Z"/>`,
+  stack: `<path d="M11.063 1.456a1.749 1.749 0 0 1 1.874 0l8.383 5.316a1.751 1.751 0 0 1 0 2.956l-8.383 5.316a1.749 1.749 0 0 1-1.874 0L2.68 9.728a1.751 1.751 0 0 1 0-2.956Zm1.071 1.267a.25.25 0 0 0-.268 0L3.483 8.039a.25.25 0 0 0 0 .422l8.383 5.316a.25.25 0 0 0 .268 0l8.383-5.316a.25.25 0 0 0 0-.422Z"/><path d="M1.867 12.324a.75.75 0 0 1 1.035-.232l8.964 5.685a.25.25 0 0 0 .268 0l8.964-5.685a.75.75 0 0 1 .804 1.267l-8.965 5.685a1.749 1.749 0 0 1-1.874 0l-8.965-5.685a.75.75 0 0 1-.231-1.035Z"/><path d="M1.867 16.324a.75.75 0 0 1 1.035-.232l8.964 5.685a.25.25 0 0 0 .268 0l8.964-5.685a.75.75 0 0 1 .804 1.267l-8.965 5.685a1.749 1.749 0 0 1-1.874 0l-8.965-5.685a.75.75 0 0 1-.231-1.035Z"/>`,
+  pulse: `<path d="M9.002 2.5a.75.75 0 0 1 .691.464l6.302 15.305 2.56-6.301a.75.75 0 0 1 .695-.468h4a.75.75 0 0 1 0 1.5h-3.495l-3.06 7.532a.75.75 0 0 1-1.389.004L8.997 5.21l-3.054 7.329A.75.75 0 0 1 5.25 13H.75a.75.75 0 0 1 0-1.5h4l3.558-8.538a.75.75 0 0 1 .694-.462Z"/>`,
+  lock: `<path d="M6 9V7.25C6 3.845 8.503 1 12 1s6 2.845 6 6.25V9h.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19.5v-8A2.5 2.5 0 0 1 5.5 9Zm-1.5 2.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-13a1 1 0 0 0-1 1Zm3-4.25V9h9V7.25c0-2.67-1.922-4.75-4.5-4.75-2.578 0-4.5 2.08-4.5 4.75Z"/>`,
 };
+const ICONS = Object.fromEntries(
+  Object.entries(ICON_PATHS).map(([k, paths]) => [k, (c) => `<g transform="scale(.75)" fill="${c}">${paths}</g>`])
+);
 
 // Tinted square with an icon, followed by the card's label.
 const chipLabel = (t, x, y, hue, icon, text) =>
-  `<rect x="${x}" y="${y}" width="30" height="30" rx="8" fill="${hue}" fill-opacity="${t.tint}"/>
-   <g transform="translate(${x + 7} ${y + 7})">${ICONS[icon](hue)}</g>
-   <text x="${x + 42}" y="${y + 19.5}" font-size="13.5" font-weight="500" fill="${t.muted}">${esc(text)}</text>`;
+  `<rect x="${x}" y="${y}" width="36" height="36" rx="9" fill="${hue}" fill-opacity="${t.tint}"/>
+   <g transform="translate(${x + 9} ${y + 9})">${ICONS[icon](hue)}</g>
+   <text x="${x + 48}" y="${y + 22.5}" font-size="13.5" font-weight="500" fill="${t.muted}">${esc(text)}</text>`;
 
 // A thin bar split into parts: [{ v, dim }], out of `total`, in the card's colour.
 function meter(t, x, y, w, hue, parts, total, delay) {
@@ -267,9 +269,9 @@ function stats(t) {
   const r1 = 38, h1 = 176;
   body += `<g class="fade">
     <rect x="0.5" y="${r1 + 0.5}" width="${colW * 2 + gap - 1}" height="${h1 - 1}" rx="12" fill="${t.hero}" stroke="${t.heroLine}"/>
-    <rect x="${pad}" y="${r1 + pad}" width="30" height="30" rx="8" fill="#ffffff" fill-opacity=".16"/>
-    <g transform="translate(${pad + 7} ${r1 + pad + 7})">${ICONS.grid("#ffffff")}</g>
-    <text x="${pad + 42}" y="${r1 + pad + 19.5}" font-size="13.5" font-weight="500" fill="#ffffff" fill-opacity=".85">Contributions in ${thisYear}</text>
+    <rect x="${pad}" y="${r1 + pad}" width="36" height="36" rx="9" fill="#ffffff" fill-opacity=".16"/>
+    <g transform="translate(${pad + 9} ${r1 + pad + 9})">${ICONS.commit("#ffffff")}</g>
+    <text x="${pad + 48}" y="${r1 + pad + 22.5}" font-size="13.5" font-weight="500" fill="#ffffff" fill-opacity=".85">Contributions in ${thisYear}</text>
     <text class="num" x="${pad - 3}" y="${r1 + 124}" font-size="66" font-weight="700" letter-spacing="-2.8" fill="#ffffff">${fmt(totalYear)}</text>
     <text x="${pad}" y="${r1 + 154}" font-size="13.5" fill="#ffffff" fill-opacity=".78"><tspan font-weight="600" fill-opacity="1">${activeDays}</tspan> active days<tspan fill-opacity=".4">   |   </tspan><tspan font-weight="600" fill-opacity="1">${fmt(totalAll)}</tspan> all time, since ${sinceLabel}</text>
   </g>`;
@@ -290,13 +292,13 @@ function stats(t) {
     `<text x="${x}" y="${y}" font-size="13.5" fill="${t.muted}">${current >= longest && current > 0 ? "Happening now" : longestEnd ? `Ended ${shortDate(longestEnd)}` : ""}</text>`, 160);
 
   // Row 2: supporting numbers, each with a bar that shows its split.
-  const r2 = r1 + h1 + gap, h2 = 156, bw = colW - 2 * pad;
+  const r2 = r1 + h1 + gap, h2 = 162, bw = colW - 2 * pad;
   const team = projects.length - owned.length;
   const share = totalAll ? Math.round((privateAll / totalAll) * 100) : 0;
   const cells = [
     { hue: blue, icon: "repo", l: "Repositories", v: fmt(owned.length), parts: [{ v: ownedPublic }, { v: ownedPrivate, dim: 1 }], total: owned.length,
       cap: [`${ownedPublic} public`, `${ownedPrivate} private`] },
-    { hue: indigo, icon: "layers", l: "Projects", v: fmt(projects.length), parts: [{ v: owned.length }, { v: team, dim: 1 }], total: projects.length,
+    { hue: indigo, icon: "stack", l: "Projects", v: fmt(projects.length), parts: [{ v: owned.length }, { v: team, dim: 1 }], total: projects.length,
       cap: [`${owned.length} mine`, `${team} with teams`] },
     { hue: teal, icon: "pulse", l: "Active, 30 days", v: fmt(activeProjects), of: projects.length, parts: [{ v: activeProjects }], total: projects.length,
       cap: ["projects with my commits"] },
@@ -308,9 +310,9 @@ function stats(t) {
     body += `<g class="fade" style="animation-delay:${220 + i * 70}ms">
       ${card(t, x, r2, colW, h2)}
       ${chipLabel(t, ix, r2 + pad, c.hue, c.icon, c.l)}
-      <text class="num" x="${ix - 1}" y="${r2 + 96}" font-size="32" font-weight="700" letter-spacing="-1.2" fill="${t.text}">${c.v}${c.of ? `<tspan font-size="16" font-weight="500" letter-spacing="0" fill="${t.muted}"> / ${c.of}</tspan>` : ""}</text>
-      ${meter(t, ix, r2 + 110, bw, c.hue, c.parts, c.total, 300 + i * 70)}
-      ${caption(t, ix, r2 + 136, c.hue, c.cap[0], c.cap[1])}
+      <text class="num" x="${ix - 1}" y="${r2 + 102}" font-size="32" font-weight="700" letter-spacing="-1.2" fill="${t.text}">${c.v}${c.of ? `<tspan font-size="16" font-weight="500" letter-spacing="0" fill="${t.muted}"> / ${c.of}</tspan>` : ""}</text>
+      ${meter(t, ix, r2 + 116, bw, c.hue, c.parts, c.total, 300 + i * 70)}
+      ${caption(t, ix, r2 + 142, c.hue, c.cap[0], c.cap[1])}
     </g>`;
   });
 

@@ -6,8 +6,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=fbb46ebe">
-  <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg?v=05fe1d3c" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=630e8364">
+  <img alt="Contributions, streaks, repositories and languages" src="assets/stats-light.svg?v=c0a99009" width="100%">
 </picture>
 
 ### Tech I work with
