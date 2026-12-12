@@ -158,8 +158,16 @@ if (langs.length > 8) {
 // Transparent backgrounds, hairlines, one accent colour. No gradients.
 
 const THEMES = {
-  dark: { text: "#e6edf3", muted: "#7d8590", line: "#30363d", track: "#21262d", accent: "#3fb950" },
-  light: { text: "#1f2328", muted: "#656d76", line: "#d8dee4", track: "#eaeef2", accent: "#1a7f37" },
+  dark: {
+    text: "#f0f6fc", muted: "#9198a1", line: "#30363d", track: "#262c36", accent: "#3fb950",
+    card: "#151b23", cardLine: "#2b323c", tint: 0.16,
+    hues: { green: "#3fb950", orange: "#f0883e", amber: "#e3b341", blue: "#4493f8", purple: "#ab7df8", cyan: "#39c5cf", pink: "#f778ba" },
+  },
+  light: {
+    text: "#1f2328", muted: "#59636e", line: "#d1d9e0", track: "#e3e8ee", accent: "#1a7f37",
+    card: "#f6f8fa", cardLine: "#d1d9e0", tint: 0.12,
+    hues: { green: "#1a7f37", orange: "#bc4c00", amber: "#9a6700", blue: "#0969da", purple: "#8250df", cyan: "#1b7c83", pink: "#bf3989" },
+  },
 };
 const SANS = `Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif`;
 const MONO = `ui-monospace, SFMono-Regular, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace`;
@@ -202,101 +210,128 @@ function header(t) {
 
 const heading = (t, y, title, right = "") =>
   `<text x="0" y="${y}" font-size="15" font-weight="600" fill="${t.text}">${esc(title)}</text>` +
-  (right ? `<text x="840" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${esc(right)}</text>` : "") +
-  rule(t, y + 16);
+  (right ? `<text x="840" y="${y}" font-size="12.5" fill="${t.muted}" text-anchor="end">${esc(right)}</text>` : "");
 
-// A thin bar split into parts: [{ v, fill }], out of `total`.
-function meter(t, x, y, w, parts, total, delay) {
-  let out = `<rect x="${x}" y="${y}" width="${w}" height="4" rx="2" fill="${t.track}"/>`;
+const card = (t, x, y, w, h) =>
+  `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="12" fill="${t.card}" stroke="${t.cardLine}"/>`;
+
+// Small 16×16 line icons, drawn in the card's colour.
+const ICONS = {
+  grid: (c) => `<rect x="2" y="2" width="5" height="5" rx="1.2" fill="${c}" opacity=".45"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="${c}"/>
+    <rect x="2" y="9" width="5" height="5" rx="1.2" fill="${c}"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="${c}" opacity=".7"/>`,
+  flame: (c) => `<path d="M8 14.5C5.2 14.5 3.5 12.4 3.5 10c0-2.9 2.6-4.4 2.9-7.5 2.2 1.3 3 3.5 2.8 5.1.8-.6 1.3-1.4 1.4-2.4 1.2 1.2 1.9 3 1.9 4.8 0 2.4-1.7 4.5-4.5 4.5z" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/>`,
+  trophy: (c) => `<path d="M5 2.5h6V6a3 3 0 0 1-6 0V2.5zM5 3.5H3.2A2 2 0 0 0 5 6.6M11 3.5h1.8A2 2 0 0 1 11 6.6M8 9v3.2M5.5 13.5h5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  repo: (c) => `<path d="M3.5 12.2V3.8A1.3 1.3 0 0 1 4.8 2.5h7.7v9H4.8a1.3 1.3 0 0 0 0 2.6h7.7" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  layers: (c) => `<path d="M8 2 14 5.2 8 8.4 2 5.2Z M2 8.4l6 3.2 6-3.2M2 11.4l6 3.2 6-3.2" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  pulse: (c) => `<polyline points="1.5,8.5 4.5,8.5 6.5,4 9.5,12.5 11.5,8.5 14.5,8.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  lock: (c) => `<rect x="3.5" y="7" width="9" height="7" rx="1.6" fill="none" stroke="${c}" stroke-width="1.6"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="${c}" stroke-width="1.6"/>`,
+  code: (c) => `<path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
+
+// Tinted square with an icon, followed by the card's label.
+const chipLabel = (t, x, y, hue, icon, text) =>
+  `<rect x="${x}" y="${y}" width="30" height="30" rx="8" fill="${hue}" fill-opacity="${t.tint}"/>
+   <g transform="translate(${x + 7} ${y + 7})">${ICONS[icon](hue)}</g>
+   <text x="${x + 42}" y="${y + 19.5}" font-size="13.5" font-weight="500" fill="${t.muted}">${esc(text)}</text>`;
+
+// A thin bar split into parts: [{ v, dim }], out of `total`, in the card's colour.
+function meter(t, x, y, w, hue, parts, total, delay) {
+  let out = `<rect x="${x}" y="${y}" width="${w}" height="5" rx="2.5" fill="${t.track}"/>`;
   let cx = x;
   parts.forEach((p, i) => {
     const pw = Math.max(0, (w * p.v) / Math.max(1, total) - (i < parts.length - 1 ? 2 : 0));
-    if (pw > 0) out += `<rect class="growx" style="animation-delay:${delay + i * 120}ms" x="${cx.toFixed(1)}" y="${y}" width="${pw.toFixed(1)}" height="4" rx="2" fill="${p.fill}" ${p.dim ? `opacity=".4"` : ""}/>`;
+    if (pw > 0) out += `<rect class="growx" style="animation-delay:${delay + i * 120}ms" x="${cx.toFixed(1)}" y="${y}" width="${pw.toFixed(1)}" height="5" rx="2.5" fill="${hue}" ${p.dim ? `opacity=".38"` : ""}/>`;
     cx += pw + 2;
   });
   return out;
 }
 
 // One caption line under a meter. Two-part captions get a colour key that matches the bar.
-function caption(t, x, y, left, right) {
-  const dot = (o) => `<tspan font-size="10" fill="${t.accent}" fill-opacity="${o}" dy="-1">●</tspan><tspan dy="1"> </tspan>`;
+function caption(t, x, y, hue, left, right) {
+  const dot = (o) => `<tspan font-size="10" fill="${hue}" fill-opacity="${o}" dy="-1">●</tspan><tspan dy="1"> </tspan>`;
   if (!right) return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}">${esc(left)}</text>`;
-  return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}" xml:space="preserve">${dot(1)}${esc(left)}   ${dot(0.4)}${esc(right)}</text>`;
+  return `<text x="${x}" y="${y}" font-size="12.5" fill="${t.muted}" xml:space="preserve">${dot(1)}${esc(left)}   ${dot(0.38)}${esc(right)}</text>`;
 }
 
 function stats(t) {
-  const W = 840;
+  const W = 840, gap = 12, colW = (W - 3 * gap) / 4, pad = 22;
+  const colX = (i) => i * (colW + gap);
   const strong = (s) => `<tspan fill="${t.text}" font-weight="600">${s}</tspan>`;
   const todayCount = pastDays.at(-1)?.date === todayKey ? pastDays.at(-1).contributionCount : 0;
-  let body = heading(t, 18, "At a glance", `Updated ${shortDate(todayKey)}`);
+  const { green, orange, amber, blue, purple, cyan, pink } = t.hues;
+  const updated = now.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "Asia/Dhaka" });
+  let body = heading(t, 18, "At a glance", `Updated ${updated}`);
 
-  // Tier 1: the headline number across two columns, then both streaks on the same grid as the row below.
-  const streakCol = (x, label, n, delay, note) => `<g class="fade" style="animation-delay:${delay}ms">
-    <text x="${x}" y="72" font-size="13.5" font-weight="500" fill="${t.muted}">${label}</text>
-    <text class="num" x="${x - 2}" y="132" font-size="46" font-weight="700" letter-spacing="-1.8" fill="${t.text}">${n}<tspan font-size="17" font-weight="500" letter-spacing="0" fill="${t.muted}"> ${n === 1 ? "day" : "days"}</tspan></text>
-    ${note}
-  </g>`;
+  // Row 1: the headline card spans two columns, then one card per streak.
+  const r1 = 38, h1 = 176;
   body += `<g class="fade">
-    <text x="0" y="72" font-size="13.5" font-weight="500" fill="${t.muted}">Contributions in ${thisYear}</text>
-    <text class="num" x="-4" y="142" font-size="76" font-weight="700" letter-spacing="-3.5" fill="${t.text}">${fmt(totalYear)}</text>
-    <text x="0" y="174" font-size="13.5" fill="${t.muted}">${strong(activeDays)} active days<tspan fill="${t.line}">   |   </tspan>${strong(fmt(totalAll))} all time, since ${sinceLabel}</text>
-  </g>
-  <line x1="420" x2="420" y1="56" y2="180" stroke="${t.line}"/>
-  <line x1="630" x2="630" y1="56" y2="180" stroke="${t.line}"/>`;
-  body += streakCol(444, "Current streak", current, 120,
+    ${card(t, 0, r1, colW * 2 + gap, h1)}
+    ${chipLabel(t, pad, r1 + pad, green, "grid", `Contributions in ${thisYear}`)}
+    <text class="num" x="${pad - 3}" y="${r1 + 124}" font-size="66" font-weight="700" letter-spacing="-2.8" fill="${t.text}">${fmt(totalYear)}</text>
+    <text x="${pad}" y="${r1 + 154}" font-size="13.5" fill="${t.muted}">${strong(activeDays)} active days<tspan fill="${t.cardLine}">   |   </tspan>${strong(fmt(totalAll))} all time, since ${sinceLabel}</text>
+  </g>`;
+  const streakCard = (i, hue, icon, label, n, note, delay) => {
+    const x = colX(i);
+    return `<g class="fade" style="animation-delay:${delay}ms">
+      ${card(t, x, r1, colW, h1)}
+      ${chipLabel(t, x + pad, r1 + pad, hue, icon, label)}
+      <text class="num" x="${x + pad - 2}" y="${r1 + 118}" font-size="46" font-weight="700" letter-spacing="-1.8" fill="${t.text}">${n}<tspan font-size="17" font-weight="500" letter-spacing="0" fill="${t.muted}"> ${n === 1 ? "day" : "days"}</tspan></text>
+      ${note(x + pad, r1 + 154)}
+    </g>`;
+  };
+  body += streakCard(2, orange, "flame", "Current streak", current, (x, y) =>
     todayCount > 0
-      ? `<circle class="pulse" cx="448" cy="169.5" r="4" fill="${t.accent}"/><text x="460" y="174" font-size="13.5" font-weight="500" fill="${t.accent}">Active today</text>`
-      : `<text x="444" y="174" font-size="13.5" fill="${t.muted}">No commits yet today</text>`);
-  body += streakCol(654, "Longest streak", longest, 180,
-    `<text x="654" y="174" font-size="13.5" fill="${t.muted}">${current >= longest && current > 0 ? "Happening now" : longestEnd ? `Ended ${shortDate(longestEnd)}` : ""}</text>`);
-  body += rule(t, 204);
+      ? `<circle class="pulse" cx="${x + 4}" cy="${y - 4.5}" r="4" fill="${green}"/><text x="${x + 15}" y="${y}" font-size="13.5" font-weight="500" fill="${green}">Active today</text>`
+      : `<text x="${x}" y="${y}" font-size="13.5" fill="${t.muted}">No commits yet today</text>`, 100);
+  body += streakCard(3, amber, "trophy", "Longest streak", longest, (x, y) =>
+    `<text x="${x}" y="${y}" font-size="13.5" fill="${t.muted}">${current >= longest && current > 0 ? "Happening now" : longestEnd ? `Ended ${shortDate(longestEnd)}` : ""}</text>`, 160);
 
-  // Tier 2: supporting numbers, each with a bar that shows its split.
+  // Row 2: supporting numbers, each with a bar that shows its split.
+  const r2 = r1 + h1 + gap, h2 = 156, bw = colW - 2 * pad;
   const team = projects.length - owned.length;
   const share = totalAll ? Math.round((privateAll / totalAll) * 100) : 0;
   const cells = [
-    { l: "Repositories", v: fmt(owned.length), parts: [{ v: ownedPublic, fill: t.accent }, { v: ownedPrivate, fill: t.accent, dim: 1 }], total: owned.length,
+    { hue: blue, icon: "repo", l: "Repositories", v: fmt(owned.length), parts: [{ v: ownedPublic }, { v: ownedPrivate, dim: 1 }], total: owned.length,
       cap: [`${ownedPublic} public`, `${ownedPrivate} private`] },
-    { l: "Projects", v: fmt(projects.length), parts: [{ v: owned.length, fill: t.accent }, { v: team, fill: t.accent, dim: 1 }], total: projects.length,
+    { hue: purple, icon: "layers", l: "Projects", v: fmt(projects.length), parts: [{ v: owned.length }, { v: team, dim: 1 }], total: projects.length,
       cap: [`${owned.length} mine`, `${team} with teams`] },
-    { l: "Active, last 30 days", v: fmt(activeProjects), of: projects.length, parts: [{ v: activeProjects, fill: t.accent }], total: projects.length,
-      cap: [`projects with my commits`] },
-    { l: "Private work", v: fmt(privateAll), parts: [{ v: privateAll, fill: t.accent }], total: totalAll,
+    { hue: cyan, icon: "pulse", l: "Active, 30 days", v: fmt(activeProjects), of: projects.length, parts: [{ v: activeProjects }], total: projects.length,
+      cap: ["projects with my commits"] },
+    { hue: pink, icon: "lock", l: "Private work", v: fmt(privateAll), parts: [{ v: privateAll }], total: totalAll,
       cap: [`${share}% of all contributions`] },
   ];
-  const top = 204, colW = W / 4, bw = 162;
   cells.forEach((c, i) => {
-    const x = i * colW + (i ? 24 : 0);
-    if (i) body += `<line x1="${i * colW}" x2="${i * colW}" y1="${top + 24}" y2="${top + 116}" stroke="${t.line}"/>`;
-    body += `<g class="fade" style="animation-delay:${240 + i * 70}ms">
-      <text x="${x}" y="${top + 38}" font-size="13" font-weight="500" fill="${t.muted}">${esc(c.l)}</text>
-      <text class="num" x="${x - 1}" y="${top + 76}" font-size="30" font-weight="700" letter-spacing="-1.2" fill="${t.text}">${c.v}${c.of ? `<tspan font-size="16" font-weight="500" letter-spacing="0" fill="${t.muted}"> / ${c.of}</tspan>` : ""}</text>
-      ${meter(t, x, top + 90, bw, c.parts, c.total, 300 + i * 70)}
-      ${caption(t, x, top + 116, c.cap[0], c.cap[1])}
+    const x = colX(i), ix = x + pad;
+    body += `<g class="fade" style="animation-delay:${220 + i * 70}ms">
+      ${card(t, x, r2, colW, h2)}
+      ${chipLabel(t, ix, r2 + pad, c.hue, c.icon, c.l)}
+      <text class="num" x="${ix - 1}" y="${r2 + 96}" font-size="32" font-weight="700" letter-spacing="-1.2" fill="${t.text}">${c.v}${c.of ? `<tspan font-size="16" font-weight="500" letter-spacing="0" fill="${t.muted}"> / ${c.of}</tspan>` : ""}</text>
+      ${meter(t, ix, r2 + 110, bw, c.hue, c.parts, c.total, 300 + i * 70)}
+      ${caption(t, ix, r2 + 136, c.hue, c.cap[0], c.cap[1])}
     </g>`;
   });
-  let y = top + 140;
-  body += rule(t, y);
 
-  // Languages
-  y += 52;
-  body += heading(t, y, "Languages", `Across ${projects.length} projects`);
+  // Languages, in a card of its own.
+  const ly = r2 + h2 + 46;
+  body += heading(t, ly, "Languages", `Across ${projects.length} projects`);
+  const lc = ly + 20, lh = 92;
+  body += card(t, 0, lc, W, lh);
   const shown = langs.filter((l) => l.pct >= 0.5 || l.name === "Other").slice(0, 6);
-  let x = 0;
-  const barY = y + 38, gap = 3, usable = W - gap * (langs.length - 1);
+  const barY = lc + pad + 4, barW = W - 2 * pad, lgap = 3, usable = barW - lgap * (langs.length - 1);
+  let x = pad;
   langs.forEach((l, i) => {
     const w = Math.max(2, (usable * l.pct) / 100);
     body += `<rect class="fade" style="animation-delay:${i * 60}ms" x="${x.toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="8" rx="2" fill="${l.color}"/>`;
-    x += w + gap;
+    x += w + lgap;
   });
-  let lx = 0;
+  let lx = pad;
   shown.forEach((l) => {
     const pct = l.pct < 1 ? l.pct.toFixed(1) : Math.round(l.pct);
     body += `<circle cx="${lx + 4}" cy="${barY + 34}" r="4" fill="${l.color}"/>
       <text x="${lx + 14}" y="${barY + 38.5}" font-size="13" font-weight="500" fill="${t.text}">${esc(l.name)} <tspan font-weight="400" fill="${t.muted}">${pct}%</tspan></text>`;
-    lx += `${l.name} ${pct}%`.length * 7 + 36;
+    lx += `${l.name} ${pct}%`.length * 7.6 + 38;
   });
-  return svg(W, barY + 52, body);
+  return svg(W, lc + lh + 1, body);
 }
 
 // Safety check: stop before writing anything if a private repo's name or a team owner's name
